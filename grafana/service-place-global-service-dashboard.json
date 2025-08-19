@@ -1,5 +1,5 @@
 {
-  "apiVersion": "dashboard.grafana.app/v1beta1",
+  "apiVersion": "dashboard.grafana.app/v0alpha1",
   "kind": "Dashboard",
   "metadata": {
     "name": "0333cc4c-ddc7-45ad-9edb-b4759b00315d"
@@ -380,8 +380,7 @@
               "max"
             ],
             "displayMode": "table",
-            "placement": "bottom",
-            "showLegend": true
+            "placement": "bottom"
           },
           "tooltip": {
             "mode": "multi",
@@ -509,8 +508,7 @@
               "max"
             ],
             "displayMode": "table",
-            "placement": "bottom",
-            "showLegend": true
+            "placement": "bottom"
           },
           "tooltip": {
             "mode": "multi",
@@ -638,8 +636,7 @@
               "max"
             ],
             "displayMode": "table",
-            "placement": "bottom",
-            "showLegend": true
+            "placement": "bottom"
           },
           "tooltip": {
             "mode": "multi",
@@ -767,8 +764,7 @@
               "max"
             ],
             "displayMode": "table",
-            "placement": "bottom",
-            "showLegend": true
+            "placement": "bottom"
           },
           "tooltip": {
             "mode": "multi",
@@ -910,7 +906,6 @@
             ],
             "displayMode": "table",
             "placement": "bottom",
-            "showLegend": true,
             "sortBy": "Max",
             "sortDesc": true
           },
@@ -1041,7 +1036,6 @@
             ],
             "displayMode": "table",
             "placement": "bottom",
-            "showLegend": true,
             "sortBy": "Max",
             "sortDesc": true
           },
@@ -1136,7 +1130,6 @@
             ],
             "displayMode": "table",
             "placement": "bottom",
-            "showLegend": true,
             "sortBy": "Max",
             "sortDesc": true
           },
@@ -1231,7 +1224,6 @@
             ],
             "displayMode": "table",
             "placement": "bottom",
-            "showLegend": true,
             "sortBy": "Max",
             "sortDesc": true
           },
@@ -1258,7 +1250,7 @@
       }
     ],
     "refresh": "1m",
-    "schemaVersion": 41,
+    "schemaVersion": 36,
     "style": "dark",
     "tags": [
       "service"
