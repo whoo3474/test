@@ -34,68 +34,6 @@
     "liveNow": false,
     "panels": [
       {
-        "alert": {
-          "alertRuleTags": {},
-          "conditions": [
-            {
-              "evaluator": {
-                "params": [
-                  120
-                ],
-                "type": "gt"
-              },
-              "operator": {
-                "type": "and"
-              },
-              "query": {
-                "params": [
-                  "A",
-                  "5m",
-                  "now"
-                ]
-              },
-              "reducer": {
-                "params": [],
-                "type": "max"
-              },
-              "type": "query"
-            },
-            {
-              "evaluator": {
-                "params": [
-                  7
-                ],
-                "type": "gt"
-              },
-              "operator": {
-                "type": "or"
-              },
-              "query": {
-                "params": [
-                  "A",
-                  "5m",
-                  "now"
-                ]
-              },
-              "reducer": {
-                "params": [],
-                "type": "max"
-              },
-              "type": "query"
-            }
-          ],
-          "executionErrorState": "keep_state",
-          "for": "24h",
-          "frequency": "24h",
-          "handler": 1,
-          "name": "인증서 만료가 얼마 남지않았습니다.",
-          "noDataState": "keep_state",
-          "notifications": [
-            {
-              "uid": "Z_NCmD04z"
-            }
-          ]
-        },
         "datasource": {
           "type": "prometheus",
           "uid": "devgwrftbmx34e"
