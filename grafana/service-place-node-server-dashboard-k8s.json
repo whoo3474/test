@@ -1,5 +1,5 @@
 {
-  "apiVersion": "dashboard.grafana.app/v1beta1",
+  "apiVersion": "dashboard.grafana.app/v0alpha1",
   "kind": "Dashboard",
   "metadata": {
     "name": "61099a7c-8485-4b9d-939a-d4fce4f8de06"
@@ -337,8 +337,7 @@
           "legend": {
             "calcs": [],
             "displayMode": "table",
-            "placement": "bottom",
-            "showLegend": true
+            "placement": "bottom"
           },
           "tooltip": {
             "mode": "single",
@@ -447,8 +446,7 @@
               "sum"
             ],
             "displayMode": "table",
-            "placement": "bottom",
-            "showLegend": true
+            "placement": "bottom"
           },
           "tooltip": {
             "mode": "single",
@@ -629,7 +627,6 @@
             ],
             "displayMode": "table",
             "placement": "bottom",
-            "showLegend": true,
             "sortBy": "Max",
             "sortDesc": true
           },
@@ -745,7 +742,6 @@
             ],
             "displayMode": "table",
             "placement": "bottom",
-            "showLegend": true,
             "sortBy": "Max",
             "sortDesc": true
           },
@@ -857,7 +853,6 @@
             ],
             "displayMode": "table",
             "placement": "bottom",
-            "showLegend": true,
             "sortBy": "Max",
             "sortDesc": true
           },
@@ -958,8 +953,7 @@
               "min"
             ],
             "displayMode": "table",
-            "placement": "bottom",
-            "showLegend": true
+            "placement": "bottom"
           },
           "tooltip": {
             "mode": "multi",
@@ -1097,8 +1091,7 @@
               "min"
             ],
             "displayMode": "table",
-            "placement": "bottom",
-            "showLegend": true
+            "placement": "bottom"
           },
           "tooltip": {
             "mode": "multi",
@@ -1265,8 +1258,7 @@
               "min"
             ],
             "displayMode": "table",
-            "placement": "bottom",
-            "showLegend": true
+            "placement": "bottom"
           },
           "tooltip": {
             "mode": "multi",
@@ -1365,8 +1357,7 @@
               "min"
             ],
             "displayMode": "table",
-            "placement": "bottom",
-            "showLegend": true
+            "placement": "bottom"
           },
           "tooltip": {
             "mode": "multi",
@@ -1465,8 +1456,7 @@
               "min"
             ],
             "displayMode": "table",
-            "placement": "bottom",
-            "showLegend": true
+            "placement": "bottom"
           },
           "tooltip": {
             "mode": "multi",
@@ -1575,7 +1565,6 @@
             ],
             "displayMode": "table",
             "placement": "bottom",
-            "showLegend": true,
             "sortBy": "Max",
             "sortDesc": true
           },
@@ -1671,7 +1660,6 @@
             ],
             "displayMode": "table",
             "placement": "bottom",
-            "showLegend": true,
             "sortBy": "Max",
             "sortDesc": true
           },
@@ -1781,8 +1769,7 @@
               "min"
             ],
             "displayMode": "table",
-            "placement": "bottom",
-            "showLegend": true
+            "placement": "bottom"
           },
           "tooltip": {
             "mode": "multi",
@@ -1880,8 +1867,7 @@
               "min"
             ],
             "displayMode": "table",
-            "placement": "bottom",
-            "showLegend": true
+            "placement": "bottom"
           },
           "tooltip": {
             "mode": "multi",
@@ -1922,7 +1908,7 @@
       }
     ],
     "refresh": "5s",
-    "schemaVersion": 41,
+    "schemaVersion": 36,
     "style": "dark",
     "tags": [
       "nodejs",
@@ -2145,6 +2131,17 @@
         "1h",
         "2h",
         "1d"
+      ],
+      "time_options": [
+        "5m",
+        "15m",
+        "1h",
+        "6h",
+        "12h",
+        "24h",
+        "2d",
+        "7d",
+        "30d"
       ]
     },
     "timezone": "",
