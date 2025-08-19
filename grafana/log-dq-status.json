@@ -1,5 +1,5 @@
 {
-  "apiVersion": "dashboard.grafana.app/v1beta1",
+  "apiVersion": "dashboard.grafana.app/v0alpha1",
   "kind": "Dashboard",
   "metadata": {
     "name": "14e2c674-8226-44b0-9e2c-6296294bb9bc"
@@ -99,8 +99,7 @@
           "legend": {
             "calcs": [],
             "displayMode": "list",
-            "placement": "bottom",
-            "showLegend": true
+            "placement": "bottom"
           },
           "tooltip": {
             "mode": "single",
@@ -127,8 +126,7 @@
         "type": "timeseries"
       }
     ],
-    "refresh": "",
-    "schemaVersion": 41,
+    "schemaVersion": 36,
     "style": "dark",
     "tags": [],
     "templating": {
