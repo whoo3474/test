@@ -1,5 +1,5 @@
 {
-  "apiVersion": "dashboard.grafana.app/v1beta1",
+  "apiVersion": "dashboard.grafana.app/v0alpha1",
   "kind": "Dashboard",
   "metadata": {
     "name": "ee1ccd70-2e68-4073-84f7-660399aa9b01"
@@ -34,6 +34,68 @@
     "liveNow": false,
     "panels": [
       {
+        "alert": {
+          "alertRuleTags": {},
+          "conditions": [
+            {
+              "evaluator": {
+                "params": [
+                  120
+                ],
+                "type": "gt"
+              },
+              "operator": {
+                "type": "and"
+              },
+              "query": {
+                "params": [
+                  "A",
+                  "5m",
+                  "now"
+                ]
+              },
+              "reducer": {
+                "params": [],
+                "type": "max"
+              },
+              "type": "query"
+            },
+            {
+              "evaluator": {
+                "params": [
+                  7
+                ],
+                "type": "gt"
+              },
+              "operator": {
+                "type": "or"
+              },
+              "query": {
+                "params": [
+                  "A",
+                  "5m",
+                  "now"
+                ]
+              },
+              "reducer": {
+                "params": [],
+                "type": "max"
+              },
+              "type": "query"
+            }
+          ],
+          "executionErrorState": "keep_state",
+          "for": "24h",
+          "frequency": "24h",
+          "handler": 1,
+          "name": "인증서 만료가 얼마 남지않았습니다.",
+          "noDataState": "keep_state",
+          "notifications": [
+            {
+              "uid": "Z_NCmD04z"
+            }
+          ]
+        },
         "datasource": {
           "type": "prometheus",
           "uid": "devgwrftbmx34e"
@@ -99,8 +161,7 @@
           "legend": {
             "calcs": [],
             "displayMode": "list",
-            "placement": "bottom",
-            "showLegend": true
+            "placement": "bottom"
           },
           "tooltip": {
             "mode": "single",
@@ -137,7 +198,7 @@
       }
     ],
     "refresh": "",
-    "schemaVersion": 41,
+    "schemaVersion": 36,
     "style": "dark",
     "tags": [],
     "templating": {
