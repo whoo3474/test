@@ -1,5 +1,5 @@
 {
-  "apiVersion": "dashboard.grafana.app/v1beta1",
+  "apiVersion": "dashboard.grafana.app/v0alpha1",
   "kind": "Dashboard",
   "metadata": {
     "name": "2143d250-21cb-4f00-904d-7f237c415aed"
@@ -2097,7 +2097,7 @@
     ],
     "refresh": "10s",
     "revision": 1,
-    "schemaVersion": 41,
+    "schemaVersion": 36,
     "style": "dark",
     "tags": [
       "cloudwatch"
@@ -2209,6 +2209,17 @@
         "1h",
         "2h",
         "1d"
+      ],
+      "time_options": [
+        "5m",
+        "15m",
+        "1h",
+        "6h",
+        "12h",
+        "24h",
+        "2d",
+        "7d",
+        "30d"
       ]
     },
     "timezone": "browser",
