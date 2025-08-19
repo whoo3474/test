@@ -1,5 +1,5 @@
 {
-  "apiVersion": "dashboard.grafana.app/v1beta1",
+  "apiVersion": "dashboard.grafana.app/v0alpha1",
   "kind": "Dashboard",
   "metadata": {
     "name": "92429ecf-18fe-4334-909c-b2cc72ce7467"
@@ -306,8 +306,7 @@
               "lastNotNull"
             ],
             "displayMode": "table",
-            "placement": "bottom",
-            "showLegend": true
+            "placement": "bottom"
           },
           "tooltip": {
             "mode": "single",
@@ -576,9 +575,7 @@
           "defaults": {
             "custom": {
               "align": "auto",
-              "cellOptions": {
-                "type": "auto"
-              },
+              "displayMode": "auto",
               "filterable": true,
               "inspect": false
             },
@@ -832,11 +829,8 @@
                   "value": false
                 },
                 {
-                  "id": "custom.cellOptions",
-                  "value": {
-                    "mode": "gradient",
-                    "type": "color-background"
-                  }
+                  "id": "custom.displayMode",
+                  "value": "color-background"
                 },
                 {
                   "id": "thresholds",
@@ -895,11 +889,8 @@
               },
               "properties": [
                 {
-                  "id": "custom.cellOptions",
-                  "value": {
-                    "mode": "gradient",
-                    "type": "gauge"
-                  }
+                  "id": "custom.displayMode",
+                  "value": "gradient-gauge"
                 },
                 {
                   "id": "unit",
@@ -933,11 +924,8 @@
               },
               "properties": [
                 {
-                  "id": "custom.cellOptions",
-                  "value": {
-                    "mode": "gradient",
-                    "type": "gauge"
-                  }
+                  "id": "custom.displayMode",
+                  "value": "gradient-gauge"
                 },
                 {
                   "id": "unit",
@@ -2349,7 +2337,7 @@
       }
     ],
     "refresh": "30s",
-    "schemaVersion": 41,
+    "schemaVersion": 36,
     "style": "dark",
     "tags": [],
     "templating": {
