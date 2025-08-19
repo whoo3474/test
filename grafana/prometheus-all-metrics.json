@@ -1,5 +1,5 @@
 {
-  "apiVersion": "dashboard.grafana.app/v1beta1",
+  "apiVersion": "dashboard.grafana.app/v0alpha1",
   "kind": "Dashboard",
   "metadata": {
     "name": "ab38f3d0-594e-42a0-826f-e6927468e224"
@@ -4859,9 +4859,7 @@
                 },
                 "custom": {
                   "align": "auto",
-                  "cellOptions": {
-                    "type": "auto"
-                  },
+                  "displayMode": "auto",
                   "inspect": false
                 },
                 "mappings": [],
@@ -5575,9 +5573,7 @@
                 },
                 "custom": {
                   "align": "auto",
-                  "cellOptions": {
-                    "type": "auto"
-                  },
+                  "displayMode": "auto",
                   "inspect": false
                 },
                 "mappings": [],
@@ -6683,9 +6679,7 @@
                 },
                 "custom": {
                   "align": "auto",
-                  "cellOptions": {
-                    "type": "auto"
-                  },
+                  "displayMode": "auto",
                   "inspect": false
                 },
                 "mappings": [],
@@ -9897,8 +9891,8 @@
         "type": "row"
       }
     ],
-    "refresh": "",
-    "schemaVersion": 41,
+    "refresh": false,
+    "schemaVersion": 36,
     "style": "dark",
     "tags": [
       "prometheus"
