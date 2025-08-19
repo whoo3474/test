@@ -34,45 +34,6 @@
     "liveNow": false,
     "panels": [
       {
-        "alert": {
-          "alertRuleTags": {},
-          "conditions": [
-            {
-              "evaluator": {
-                "params": [
-                  40
-                ],
-                "type": "gt"
-              },
-              "operator": {
-                "type": "and"
-              },
-              "query": {
-                "params": [
-                  "A",
-                  "15m",
-                  "now"
-                ]
-              },
-              "reducer": {
-                "params": [],
-                "type": "count_non_null"
-              },
-              "type": "query"
-            }
-          ],
-          "executionErrorState": "keep_state",
-          "for": "0",
-          "frequency": "1m",
-          "handler": 1,
-          "name": "Not Starting Pod alert",
-          "noDataState": "ok",
-          "notifications": [
-            {
-              "uid": "Z_NCmD04z"
-            }
-          ]
-        },
         "datasource": {
           "type": "prometheus",
           "uid": "devgwrftbmx34e"
@@ -174,46 +135,6 @@
         "type": "timeseries"
       },
       {
-        "alert": {
-          "alertRuleTags": {},
-          "conditions": [
-            {
-              "evaluator": {
-                "params": [
-                  60
-                ],
-                "type": "gt"
-              },
-              "operator": {
-                "type": "and"
-              },
-              "query": {
-                "params": [
-                  "A",
-                  "5m",
-                  "now"
-                ]
-              },
-              "reducer": {
-                "params": [],
-                "type": "max"
-              },
-              "type": "query"
-            }
-          ],
-          "executionErrorState": "keep_state",
-          "for": "0",
-          "frequency": "1m",
-          "handler": 1,
-          "message": "test",
-          "name": "[ DEV ] CICD 컨테이너가 배포되고 있지 않습니다.",
-          "noDataState": "keep_state",
-          "notifications": [
-            {
-              "uid": "Z_NCmD04z"
-            }
-          ]
-        },
         "datasource": {
           "type": "prometheus",
           "uid": "devgwrftbmx34e"
@@ -311,45 +232,6 @@
         "type": "timeseries"
       },
       {
-        "alert": {
-          "alertRuleTags": {},
-          "conditions": [
-            {
-              "evaluator": {
-                "params": [
-                  0.8
-                ],
-                "type": "gt"
-              },
-              "operator": {
-                "type": "and"
-              },
-              "query": {
-                "params": [
-                  "A",
-                  "5m",
-                  "now"
-                ]
-              },
-              "reducer": {
-                "params": [],
-                "type": "sum"
-              },
-              "type": "query"
-            }
-          ],
-          "executionErrorState": "keep_state",
-          "for": "5m",
-          "frequency": "5m",
-          "handler": 1,
-          "name": "Dev vault-service-secrets를 Sync해야 합니다",
-          "noDataState": "ok",
-          "notifications": [
-            {
-              "uid": "Z_NCmD04z"
-            }
-          ]
-        },
         "datasource": {
           "type": "prometheus",
           "uid": "devgwrftbmx34e"
@@ -447,46 +329,6 @@
         "type": "timeseries"
       },
       {
-        "alert": {
-          "alertRuleTags": {},
-          "conditions": [
-            {
-              "evaluator": {
-                "params": [
-                  90
-                ],
-                "type": "gt"
-              },
-              "operator": {
-                "type": "and"
-              },
-              "query": {
-                "params": [
-                  "A",
-                  "5m",
-                  "now"
-                ]
-              },
-              "reducer": {
-                "params": [],
-                "type": "max"
-              },
-              "type": "query"
-            }
-          ],
-          "executionErrorState": "alerting",
-          "for": "5m",
-          "frequency": "1m",
-          "handler": 1,
-          "message": "Dev Gocd Agent의 볼륨이 부족합니다.",
-          "name": "Dev Gocd Agent Volume alerte - no space",
-          "noDataState": "ok",
-          "notifications": [
-            {
-              "uid": "Z_NCmD04z"
-            }
-          ]
-        },
         "datasource": {
           "type": "prometheus",
           "uid": "devgwrftbmx34e"
@@ -591,46 +433,6 @@
         "type": "timeseries"
       },
       {
-        "alert": {
-          "alertRuleTags": {},
-          "conditions": [
-            {
-              "evaluator": {
-                "params": [
-                  95
-                ],
-                "type": "gt"
-              },
-              "operator": {
-                "type": "and"
-              },
-              "query": {
-                "params": [
-                  "A",
-                  "5m",
-                  "now"
-                ]
-              },
-              "reducer": {
-                "params": [],
-                "type": "max"
-              },
-              "type": "query"
-            }
-          ],
-          "executionErrorState": "alerting",
-          "for": "1m",
-          "frequency": "1m",
-          "handler": 1,
-          "message": "github actions runner의 볼륨이 부족합니다",
-          "name": "Github Volume - no space",
-          "noDataState": "ok",
-          "notifications": [
-            {
-              "uid": "Z_NCmD04z"
-            }
-          ]
-        },
         "datasource": {
           "type": "prometheus",
           "uid": "devgwrftbmx34e"
