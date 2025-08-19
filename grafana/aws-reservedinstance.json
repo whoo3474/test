@@ -34,45 +34,6 @@
     "liveNow": false,
     "panels": [
       {
-        "alert": {
-          "alertRuleTags": {},
-          "conditions": [
-            {
-              "evaluator": {
-                "params": [
-                  10
-                ],
-                "type": "lt"
-              },
-              "operator": {
-                "type": "and"
-              },
-              "query": {
-                "params": [
-                  "A",
-                  "5m",
-                  "now"
-                ]
-              },
-              "reducer": {
-                "params": [],
-                "type": "avg"
-              },
-              "type": "query"
-            }
-          ],
-          "executionErrorState": "keep_state",
-          "for": "1m",
-          "frequency": "1m",
-          "handler": 1,
-          "name": "AWS_RI가 7주일 이내인 인스턴스가 존재합니다.",
-          "noDataState": "keep_state",
-          "notifications": [
-            {
-              "uid": "Z_NCmD04z"
-            }
-          ]
-        },
         "datasource": {
           "type": "cloudwatch",
           "uid": "aevgwrbwfv30gf"
