@@ -1,5 +1,5 @@
 {
-  "apiVersion": "dashboard.grafana.app/v1beta1",
+  "apiVersion": "dashboard.grafana.app/v0alpha1",
   "kind": "Dashboard",
   "metadata": {
     "name": "0e2ece7e-c6bf-48e1-86b2-a81bae70c502"
@@ -465,7 +465,6 @@
             ],
             "displayMode": "table",
             "placement": "bottom",
-            "showLegend": true,
             "sortBy": "Max",
             "sortDesc": true
           },
@@ -564,7 +563,6 @@
             ],
             "displayMode": "table",
             "placement": "bottom",
-            "showLegend": true,
             "sortBy": "Max",
             "sortDesc": true
           },
@@ -2371,7 +2369,7 @@
       }
     ],
     "refresh": "30s",
-    "schemaVersion": 41,
+    "schemaVersion": 36,
     "style": "dark",
     "tags": [
       "dns",
@@ -2491,6 +2489,17 @@
         "1h",
         "2h",
         "1d"
+      ],
+      "time_options": [
+        "5m",
+        "15m",
+        "1h",
+        "6h",
+        "12h",
+        "24h",
+        "2d",
+        "7d",
+        "30d"
       ]
     },
     "timezone": "",
