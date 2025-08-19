@@ -1,5 +1,5 @@
 {
-  "apiVersion": "dashboard.grafana.app/v1beta1",
+  "apiVersion": "dashboard.grafana.app/v0alpha1",
   "kind": "Dashboard",
   "metadata": {
     "name": "168b094c-2e64-4b11-9a1e-33cc0f5c23f6"
@@ -2368,8 +2368,7 @@
               "min"
             ],
             "displayMode": "table",
-            "placement": "bottom",
-            "showLegend": true
+            "placement": "bottom"
           },
           "tooltip": {
             "mode": "multi",
@@ -18617,7 +18616,7 @@
       }
     ],
     "refresh": "",
-    "schemaVersion": 41,
+    "schemaVersion": 36,
     "style": "dark",
     "tags": [],
     "templating": {
@@ -18777,6 +18776,17 @@
         "1h",
         "2h",
         "1d"
+      ],
+      "time_options": [
+        "5m",
+        "15m",
+        "1h",
+        "6h",
+        "12h",
+        "24h",
+        "2d",
+        "7d",
+        "30d"
       ]
     },
     "timezone": "browser",
