@@ -1,5 +1,5 @@
 {
-  "apiVersion": "dashboard.grafana.app/v1beta1",
+  "apiVersion": "dashboard.grafana.app/v0alpha1",
   "kind": "Dashboard",
   "metadata": {
     "name": "0bcb327a-b466-4f76-9257-8781c1635c9b"
@@ -34,6 +34,64 @@
     "liveNow": false,
     "panels": [
       {
+        "alert": {
+          "alertRuleTags": {},
+          "conditions": [
+            {
+              "evaluator": {
+                "params": [
+                  200
+                ],
+                "type": "gt"
+              },
+              "operator": {
+                "type": "and"
+              },
+              "query": {
+                "params": [
+                  "A",
+                  "1m",
+                  "now"
+                ]
+              },
+              "reducer": {
+                "params": [],
+                "type": "min"
+              },
+              "type": "query"
+            },
+            {
+              "evaluator": {
+                "params": [
+                  200
+                ],
+                "type": "lt"
+              },
+              "operator": {
+                "type": "or"
+              },
+              "query": {
+                "params": [
+                  "A",
+                  "1m",
+                  "now"
+                ]
+              },
+              "reducer": {
+                "params": [],
+                "type": "max"
+              },
+              "type": "query"
+            }
+          ],
+          "executionErrorState": "alerting",
+          "for": "0",
+          "frequency": "1m",
+          "handler": 1,
+          "name": "blackbox exporter (dev -\u003e live)",
+          "noDataState": "alerting",
+          "notifications": []
+        },
         "datasource": {
           "type": "prometheus",
           "uid": "devgwrftbmx34e"
@@ -101,8 +159,7 @@
               "lastNotNull"
             ],
             "displayMode": "table",
-            "placement": "bottom",
-            "showLegend": true
+            "placement": "bottom"
           },
           "tooltip": {
             "mode": "single",
@@ -137,6 +194,68 @@
         "type": "timeseries"
       },
       {
+        "alert": {
+          "alertRuleTags": {},
+          "conditions": [
+            {
+              "evaluator": {
+                "params": [
+                  200
+                ],
+                "type": "gt"
+              },
+              "operator": {
+                "type": "and"
+              },
+              "query": {
+                "params": [
+                  "A",
+                  "1m",
+                  "now"
+                ]
+              },
+              "reducer": {
+                "params": [],
+                "type": "min"
+              },
+              "type": "query"
+            },
+            {
+              "evaluator": {
+                "params": [
+                  200
+                ],
+                "type": "lt"
+              },
+              "operator": {
+                "type": "and"
+              },
+              "query": {
+                "params": [
+                  "A",
+                  "1m",
+                  "now"
+                ]
+              },
+              "reducer": {
+                "params": [],
+                "type": "max"
+              },
+              "type": "query"
+            }
+          ],
+          "executionErrorState": "alerting",
+          "for": "1m",
+          "frequency": "1m",
+          "handler": 1,
+          "name": "github health http alert",
+          "noDataState": "alerting",
+          "notifications": [
+            {
+              "uid": "Z_NCmD04z"
+            }
+          ]
+        },
         "datasource": {
           "type": "prometheus",
           "uid": "devgwrftbmx34e"
@@ -203,8 +322,7 @@
               "lastNotNull"
             ],
             "displayMode": "table",
-            "placement": "bottom",
-            "showLegend": true
+            "placement": "bottom"
           },
           "tooltip": {
             "mode": "single",
@@ -240,7 +358,7 @@
       }
     ],
     "refresh": "",
-    "schemaVersion": 41,
+    "schemaVersion": 36,
     "style": "dark",
     "tags": [],
     "templating": {
