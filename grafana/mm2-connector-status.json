@@ -34,69 +34,6 @@
     "liveNow": false,
     "panels": [
       {
-        "alert": {
-          "alertRuleTags": {},
-          "conditions": [
-            {
-              "evaluator": {
-                "params": [
-                  0
-                ],
-                "type": "gt"
-              },
-              "operator": {
-                "type": "and"
-              },
-              "query": {
-                "params": [
-                  "source-topic-offset-increase",
-                  "5m",
-                  "now"
-                ]
-              },
-              "reducer": {
-                "params": [],
-                "type": "last"
-              },
-              "type": "query"
-            },
-            {
-              "evaluator": {
-                "params": [
-                  1
-                ],
-                "type": "lt"
-              },
-              "operator": {
-                "type": "and"
-              },
-              "query": {
-                "params": [
-                  "mm2-offset-increase",
-                  "5m",
-                  "now"
-                ]
-              },
-              "reducer": {
-                "params": [],
-                "type": "last"
-              },
-              "type": "query"
-            }
-          ],
-          "executionErrorState": "alerting",
-          "for": "5m",
-          "frequency": "5m",
-          "handler": 1,
-          "message": "소스 토픽에 데이터가 유입 되지만, MM2에서 데이터를 처리하지 않고 있습니다. MM2 Connector 상태를 확인하세요. (dev -\u003e core 미러링)",
-          "name": "MM2 Connector Offset Increase alert",
-          "noDataState": "no_data",
-          "notifications": [
-            {
-              "uid": "mRLSQiuNk"
-            }
-          ]
-        },
         "datasource": {
           "type": "prometheus",
           "uid": "devgwrftbmx34e"
