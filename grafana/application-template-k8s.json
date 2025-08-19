@@ -1,5 +1,5 @@
 {
-  "apiVersion": "dashboard.grafana.app/v1beta1",
+  "apiVersion": "dashboard.grafana.app/v0alpha1",
   "kind": "Dashboard",
   "metadata": {
     "name": "0fa74a79-23c6-42ed-b7f2-7f38f0e545af"
@@ -15290,8 +15290,8 @@
         "type": "row"
       }
     ],
-    "refresh": "",
-    "schemaVersion": 41,
+    "refresh": false,
+    "schemaVersion": 36,
     "style": "dark",
     "tags": [
       "service"
