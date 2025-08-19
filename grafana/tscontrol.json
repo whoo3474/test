@@ -1,5 +1,5 @@
 {
-  "apiVersion": "dashboard.grafana.app/v1beta1",
+  "apiVersion": "dashboard.grafana.app/v0alpha1",
   "kind": "Dashboard",
   "metadata": {
     "name": "5d6ec959-85db-4e69-8ad5-532e6e8a002e"
@@ -114,8 +114,7 @@
           "legend": {
             "calcs": [],
             "displayMode": "list",
-            "placement": "bottom",
-            "showLegend": true
+            "placement": "bottom"
           },
           "tooltip": {
             "mode": "single",
@@ -229,8 +228,7 @@
           "legend": {
             "calcs": [],
             "displayMode": "table",
-            "placement": "bottom",
-            "showLegend": true
+            "placement": "bottom"
           },
           "tooltip": {
             "mode": "single",
@@ -344,8 +342,7 @@
           "legend": {
             "calcs": [],
             "displayMode": "table",
-            "placement": "bottom",
-            "showLegend": true
+            "placement": "bottom"
           },
           "tooltip": {
             "mode": "single",
@@ -510,7 +507,6 @@
             ],
             "displayMode": "table",
             "placement": "bottom",
-            "showLegend": true,
             "sortBy": "Max",
             "sortDesc": true
           },
@@ -616,7 +612,6 @@
             ],
             "displayMode": "table",
             "placement": "bottom",
-            "showLegend": true,
             "sortBy": "Last *",
             "sortDesc": false
           },
@@ -746,7 +741,6 @@
             ],
             "displayMode": "table",
             "placement": "bottom",
-            "showLegend": true,
             "sortBy": "Max",
             "sortDesc": true
           },
@@ -866,8 +860,7 @@
               "max"
             ],
             "displayMode": "table",
-            "placement": "bottom",
-            "showLegend": true
+            "placement": "bottom"
           },
           "tooltip": {
             "mode": "multi",
@@ -1002,8 +995,7 @@
               "lastNotNull"
             ],
             "displayMode": "table",
-            "placement": "bottom",
-            "showLegend": true
+            "placement": "bottom"
           },
           "tooltip": {
             "mode": "multi",
@@ -1123,7 +1115,6 @@
             ],
             "displayMode": "table",
             "placement": "bottom",
-            "showLegend": true,
             "sortBy": "Max",
             "sortDesc": true
           },
@@ -1235,7 +1226,6 @@
             ],
             "displayMode": "table",
             "placement": "bottom",
-            "showLegend": true,
             "sortBy": "Max",
             "sortDesc": true
           },
@@ -1347,7 +1337,6 @@
             ],
             "displayMode": "table",
             "placement": "bottom",
-            "showLegend": true,
             "sortBy": "Max",
             "sortDesc": true
           },
@@ -1371,7 +1360,7 @@
       }
     ],
     "refresh": "30s",
-    "schemaVersion": 41,
+    "schemaVersion": 36,
     "style": "dark",
     "tags": [],
     "templating": {
