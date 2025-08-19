@@ -1,5 +1,5 @@
 {
-  "apiVersion": "dashboard.grafana.app/v1beta1",
+  "apiVersion": "dashboard.grafana.app/v0alpha1",
   "kind": "Dashboard",
   "metadata": {
     "name": "139d1212-c438-41a3-a8b7-293892a83d8d"
@@ -34,6 +34,45 @@
     "liveNow": false,
     "panels": [
       {
+        "alert": {
+          "alertRuleTags": {},
+          "conditions": [
+            {
+              "evaluator": {
+                "params": [
+                  10
+                ],
+                "type": "lt"
+              },
+              "operator": {
+                "type": "and"
+              },
+              "query": {
+                "params": [
+                  "A",
+                  "5m",
+                  "now"
+                ]
+              },
+              "reducer": {
+                "params": [],
+                "type": "avg"
+              },
+              "type": "query"
+            }
+          ],
+          "executionErrorState": "keep_state",
+          "for": "1m",
+          "frequency": "1m",
+          "handler": 1,
+          "name": "AWS_RI가 7주일 이내인 인스턴스가 존재합니다.",
+          "noDataState": "keep_state",
+          "notifications": [
+            {
+              "uid": "Z_NCmD04z"
+            }
+          ]
+        },
         "datasource": {
           "type": "cloudwatch",
           "uid": "aevgwrbwfv30gf"
@@ -124,8 +163,7 @@
           "legend": {
             "calcs": [],
             "displayMode": "list",
-            "placement": "bottom",
-            "showLegend": true
+            "placement": "bottom"
           },
           "tooltip": {
             "mode": "single",
@@ -169,8 +207,8 @@
         "type": "timeseries"
       }
     ],
-    "refresh": "",
-    "schemaVersion": 41,
+    "refresh": false,
+    "schemaVersion": 36,
     "style": "dark",
     "tags": [],
     "templating": {
