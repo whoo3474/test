@@ -1,0 +1,1278 @@
+{
+  "apiVersion": "dashboard.grafana.app/v1beta1",
+  "kind": "Dashboard",
+  "metadata": {
+    "name": "0333cc4c-ddc7-45ad-9edb-b4759b00315d"
+  },
+  "spec": {
+    "annotations": {
+      "list": [
+        {
+          "builtIn": 1,
+          "datasource": {
+            "type": "grafana",
+            "uid": "-- Grafana --"
+          },
+          "enable": true,
+          "hide": true,
+          "iconColor": "rgba(0, 211, 255, 1)",
+          "name": "Annotations \u0026 Alerts",
+          "target": {
+            "limit": 100,
+            "matchAny": false,
+            "tags": [],
+            "type": "dashboard"
+          },
+          "type": "dashboard"
+        }
+      ]
+    },
+    "editable": true,
+    "fiscalYearStartMonth": 0,
+    "graphTooltip": 0,
+    "links": [],
+    "liveNow": false,
+    "panels": [
+      {
+        "collapsed": false,
+        "gridPos": {
+          "h": 1,
+          "w": 24,
+          "x": 0,
+          "y": 0
+        },
+        "id": 6,
+        "panels": [],
+        "title": "Summary",
+        "type": "row"
+      },
+      {
+        "datasource": {
+          "type": "prometheus",
+          "uid": "devgwrftbmx34e"
+        },
+        "gridPos": {
+          "h": 15,
+          "w": 22,
+          "x": 1,
+          "y": 1
+        },
+        "id": 2,
+        "options": {
+          "dataMapping": {
+            "aggregationType": "from_service",
+            "baselineRtUpper": "Value #D",
+            "errorRateColumn": "Value #B",
+            "errorRateOutgoingColumn": "",
+            "extOrigin": "",
+            "extTarget": "",
+            "requestRateColumn": "Value #A",
+            "requestRateOutgoingColumn": "",
+            "responseTimeColumn": "Value #C",
+            "responseTimeOutgoingColumn": "",
+            "showDummyData": false,
+            "sourceColumn": "",
+            "targetColumn": "service",
+            "type": ""
+          },
+          "drillDownLink": "",
+          "externalIcons": [
+            {
+              "filename": "web",
+              "pattern": "web"
+            },
+            {
+              "filename": "message",
+              "pattern": "jms"
+            },
+            {
+              "filename": "database",
+              "pattern": "jdbc"
+            },
+            {
+              "filename": "http",
+              "pattern": "http"
+            }
+          ],
+          "filterEmptyConnections": true,
+          "icons": [
+            {
+              "filename": "java",
+              "pattern": "java"
+            },
+            {
+              "filename": "star_trek",
+              "pattern": "spok|star trek"
+            },
+            {
+              "filename": "mainframe",
+              "pattern": ".*"
+            }
+          ],
+          "showBaselines": true,
+          "showConnectionStats": true,
+          "showDebugInformation": true,
+          "style": {
+            "dangerColor": "rgb(196, 22, 42)",
+            "healthyColor": "green",
+            "noDataColor": "rgb(123, 123, 138)"
+          },
+          "sumTimings": true,
+          "timeFormat": "m"
+        },
+        "pluginVersion": "4.0.3",
+        "targets": [
+          {
+            "datasource": {
+              "type": "prometheus",
+              "uid": "devgwrftbmx34e"
+            },
+            "editorMode": "code",
+            "exemplar": false,
+            "expr": "sum(increase(http_server_requests_seconds_count{uri!~\"/actuator.*\", method!=\"OPTIONS\", phase=\"dev\",spring_boot_version=~\".+\"}[60s])) by (service, from_service)",
+            "format": "table",
+            "instant": false,
+            "range": true,
+            "refId": "A"
+          },
+          {
+            "datasource": {
+              "type": "prometheus",
+              "uid": "devgwrftbmx34e"
+            },
+            "editorMode": "code",
+            "expr": "sum(increase(http_server_requests_seconds_count{uri!~\"/actuator.*\", method!=\"OPTIONS\", phase=\"dev\", spring_boot_version=~\".+\", status=~\"4\\\\d\\\\d|5\\\\d\\\\d\"}[60s])) by (service, from_service) \u003e 0",
+            "format": "table",
+            "hide": false,
+            "range": true,
+            "refId": "B"
+          },
+          {
+            "datasource": {
+              "type": "prometheus",
+              "uid": "devgwrftbmx34e"
+            },
+            "editorMode": "code",
+            "expr": "sum(http_server_requests_seconds_sum{uri!~\"/actuator.*\", phase=\"dev\", method!=\"OPTIONS\", spring_boot_version=~\".+\"}) by (service, from_service) \u003e 0",
+            "format": "table",
+            "hide": false,
+            "range": true,
+            "refId": "C"
+          },
+          {
+            "datasource": {
+              "type": "prometheus",
+              "uid": "devgwrftbmx34e"
+            },
+            "expr": "500",
+            "hide": false,
+            "refId": "D"
+          }
+        ],
+        "title": "Service Dependency (Request)",
+        "type": "novatec-sdg-panel"
+      },
+      {
+        "datasource": {
+          "type": "prometheus",
+          "uid": "devgwrftbmx34e"
+        },
+        "gridPos": {
+          "h": 15,
+          "w": 22,
+          "x": 1,
+          "y": 16
+        },
+        "id": 20,
+        "options": {
+          "dataMapping": {
+            "aggregationType": "from_service",
+            "baselineRtUpper": "Value #D",
+            "errorRateColumn": "Value #B",
+            "errorRateOutgoingColumn": "",
+            "extOrigin": "",
+            "extTarget": "",
+            "requestRateColumn": "Value #A",
+            "requestRateOutgoingColumn": "",
+            "responseTimeColumn": "Value #C",
+            "responseTimeOutgoingColumn": "",
+            "showDummyData": false,
+            "sourceColumn": "",
+            "targetColumn": "service",
+            "type": ""
+          },
+          "drillDownLink": "",
+          "externalIcons": [
+            {
+              "filename": "web",
+              "pattern": "web"
+            },
+            {
+              "filename": "message",
+              "pattern": "jms"
+            },
+            {
+              "filename": "database",
+              "pattern": "jdbc"
+            },
+            {
+              "filename": "http",
+              "pattern": "http"
+            }
+          ],
+          "filterEmptyConnections": true,
+          "icons": [
+            {
+              "filename": "java",
+              "pattern": "java"
+            },
+            {
+              "filename": "star_trek",
+              "pattern": "spok|star trek"
+            },
+            {
+              "filename": "mainframe",
+              "pattern": ".*"
+            }
+          ],
+          "showBaselines": true,
+          "showConnectionStats": true,
+          "showDebugInformation": true,
+          "style": {
+            "dangerColor": "rgb(196, 22, 42)",
+            "healthyColor": "green",
+            "noDataColor": "rgb(123, 123, 138)"
+          },
+          "sumTimings": true,
+          "timeFormat": "m"
+        },
+        "pluginVersion": "4.0.3",
+        "targets": [
+          {
+            "datasource": {
+              "type": "prometheus",
+              "uid": "devgwrftbmx34e"
+            },
+            "editorMode": "code",
+            "exemplar": false,
+            "expr": "sum(increase(event_consumer_process_seconds_count{phase=\"dev\",spring_boot_version=~\".+\"}[60s])) by (service, from_service)",
+            "format": "table",
+            "instant": false,
+            "range": true,
+            "refId": "A"
+          },
+          {
+            "datasource": {
+              "type": "prometheus",
+              "uid": "devgwrftbmx34e"
+            },
+            "editorMode": "code",
+            "expr": "sum(increase(event_consumer_process_seconds_count{phase=\"dev\", spring_boot_version=~\".+\", outcome!=\"SUCCESS\"}[60s])) by (service, from_service)",
+            "format": "table",
+            "hide": false,
+            "range": true,
+            "refId": "B"
+          },
+          {
+            "datasource": {
+              "type": "prometheus",
+              "uid": "devgwrftbmx34e"
+            },
+            "editorMode": "code",
+            "expr": "sum(event_consumer_process_seconds_sum{phase=\"dev\", spring_boot_version=~\".+\"}) by (service, from_service)",
+            "format": "table",
+            "hide": false,
+            "range": true,
+            "refId": "C"
+          },
+          {
+            "datasource": {
+              "type": "prometheus",
+              "uid": "devgwrftbmx34e"
+            },
+            "expr": "500",
+            "hide": false,
+            "refId": "D"
+          }
+        ],
+        "title": "Service Dependency (Event)",
+        "type": "novatec-sdg-panel"
+      },
+      {
+        "collapsed": false,
+        "gridPos": {
+          "h": 1,
+          "w": 24,
+          "x": 0,
+          "y": 31
+        },
+        "id": 8,
+        "panels": [],
+        "title": "Gateway",
+        "type": "row"
+      },
+      {
+        "datasource": {
+          "type": "prometheus",
+          "uid": "devgwrftbmx34e"
+        },
+        "fieldConfig": {
+          "defaults": {
+            "color": {
+              "mode": "palette-classic"
+            },
+            "custom": {
+              "axisLabel": "",
+              "axisPlacement": "auto",
+              "barAlignment": 0,
+              "drawStyle": "line",
+              "fillOpacity": 0,
+              "gradientMode": "none",
+              "hideFrom": {
+                "legend": false,
+                "tooltip": false,
+                "viz": false
+              },
+              "lineInterpolation": "linear",
+              "lineWidth": 1,
+              "pointSize": 5,
+              "scaleDistribution": {
+                "type": "linear"
+              },
+              "showPoints": "auto",
+              "spanNulls": false,
+              "stacking": {
+                "group": "A",
+                "mode": "none"
+              },
+              "thresholdsStyle": {
+                "mode": "off"
+              }
+            },
+            "mappings": [],
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "green",
+                  "value": null
+                },
+                {
+                  "color": "red",
+                  "value": 80
+                }
+              ]
+            }
+          },
+          "overrides": []
+        },
+        "gridPos": {
+          "h": 8,
+          "w": 12,
+          "x": 0,
+          "y": 32
+        },
+        "id": 9,
+        "options": {
+          "legend": {
+            "calcs": [
+              "mean",
+              "max"
+            ],
+            "displayMode": "table",
+            "placement": "bottom",
+            "showLegend": true
+          },
+          "tooltip": {
+            "mode": "multi",
+            "sort": "none"
+          }
+        },
+        "targets": [
+          {
+            "datasource": {
+              "type": "prometheus",
+              "uid": "devgwrftbmx34e"
+            },
+            "editorMode": "code",
+            "expr": "sum(increase(http_server_requests_seconds_count{service=~\"place-gateway\", uri!~\"/actuator.*\", status=~\"2\\\\d\\\\d\"}[30s])) by (service)",
+            "legendFormat": "2xx",
+            "range": true,
+            "refId": "A"
+          },
+          {
+            "datasource": {
+              "type": "prometheus",
+              "uid": "devgwrftbmx34e"
+            },
+            "editorMode": "code",
+            "expr": "sum(increase(http_server_requests_seconds_count{service=~\"place-gateway\", uri!~\"/actuator.*\", status=~\"3\\\\d\\\\d\"}[30s])) by (service)",
+            "hide": false,
+            "legendFormat": "3xx",
+            "range": true,
+            "refId": "B"
+          },
+          {
+            "datasource": {
+              "type": "prometheus",
+              "uid": "devgwrftbmx34e"
+            },
+            "editorMode": "code",
+            "expr": "sum(increase(http_server_requests_seconds_count{service=~\"place-gateway\", uri!~\"/actuator.*\", status=~\"4\\\\d\\\\d\"}[30s])) by (service)",
+            "hide": false,
+            "legendFormat": "4xx",
+            "range": true,
+            "refId": "C"
+          },
+          {
+            "datasource": {
+              "type": "prometheus",
+              "uid": "devgwrftbmx34e"
+            },
+            "editorMode": "code",
+            "expr": "sum(increase(http_server_requests_seconds_count{service=~\"place-gateway\", uri!~\"/actuator.*\", status=~\"5\\\\d\\\\d\"}[30s])) by (service)",
+            "hide": false,
+            "legendFormat": "5xx",
+            "range": true,
+            "refId": "D"
+          }
+        ],
+        "title": "place-gateway by status",
+        "type": "timeseries"
+      },
+      {
+        "datasource": {
+          "type": "prometheus",
+          "uid": "devgwrftbmx34e"
+        },
+        "fieldConfig": {
+          "defaults": {
+            "color": {
+              "mode": "palette-classic"
+            },
+            "custom": {
+              "axisLabel": "",
+              "axisPlacement": "auto",
+              "barAlignment": 0,
+              "drawStyle": "line",
+              "fillOpacity": 0,
+              "gradientMode": "none",
+              "hideFrom": {
+                "legend": false,
+                "tooltip": false,
+                "viz": false
+              },
+              "lineInterpolation": "linear",
+              "lineWidth": 1,
+              "pointSize": 5,
+              "scaleDistribution": {
+                "type": "linear"
+              },
+              "showPoints": "auto",
+              "spanNulls": false,
+              "stacking": {
+                "group": "A",
+                "mode": "none"
+              },
+              "thresholdsStyle": {
+                "mode": "off"
+              }
+            },
+            "mappings": [],
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "green",
+                  "value": null
+                },
+                {
+                  "color": "red",
+                  "value": 80
+                }
+              ]
+            }
+          },
+          "overrides": []
+        },
+        "gridPos": {
+          "h": 8,
+          "w": 12,
+          "x": 12,
+          "y": 32
+        },
+        "id": 10,
+        "options": {
+          "legend": {
+            "calcs": [
+              "mean",
+              "max"
+            ],
+            "displayMode": "table",
+            "placement": "bottom",
+            "showLegend": true
+          },
+          "tooltip": {
+            "mode": "multi",
+            "sort": "none"
+          }
+        },
+        "targets": [
+          {
+            "datasource": {
+              "type": "prometheus",
+              "uid": "devgwrftbmx34e"
+            },
+            "editorMode": "code",
+            "expr": "sum(increase(http_server_requests_seconds_count{service=~\"public-gateway\", uri!~\"/actuator.*\", status=~\"2\\\\d\\\\d\"}[30s])) by (service)",
+            "legendFormat": "2xx",
+            "range": true,
+            "refId": "A"
+          },
+          {
+            "datasource": {
+              "type": "prometheus",
+              "uid": "devgwrftbmx34e"
+            },
+            "editorMode": "code",
+            "expr": "sum(increase(http_server_requests_seconds_count{service=~\"public-gateway\", uri!~\"/actuator.*\", status=~\"3\\\\d\\\\d\"}[30s])) by (service)",
+            "hide": false,
+            "legendFormat": "3xx",
+            "range": true,
+            "refId": "B"
+          },
+          {
+            "datasource": {
+              "type": "prometheus",
+              "uid": "devgwrftbmx34e"
+            },
+            "editorMode": "code",
+            "expr": "sum(increase(http_server_requests_seconds_count{service=~\"public-gateway\", uri!~\"/actuator.*\", status=~\"4\\\\d\\\\d\"}[30s])) by (service)",
+            "hide": false,
+            "legendFormat": "4xx",
+            "range": true,
+            "refId": "C"
+          },
+          {
+            "datasource": {
+              "type": "prometheus",
+              "uid": "devgwrftbmx34e"
+            },
+            "editorMode": "code",
+            "expr": "sum(increase(http_server_requests_seconds_count{service=~\"public-gateway\", uri!~\"/actuator.*\", status=~\"5\\\\d\\\\d\"}[30s])) by (service)",
+            "hide": false,
+            "legendFormat": "5xx",
+            "range": true,
+            "refId": "D"
+          }
+        ],
+        "title": "public-gateway by status",
+        "type": "timeseries"
+      },
+      {
+        "datasource": {
+          "type": "prometheus",
+          "uid": "devgwrftbmx34e"
+        },
+        "fieldConfig": {
+          "defaults": {
+            "color": {
+              "mode": "palette-classic"
+            },
+            "custom": {
+              "axisLabel": "",
+              "axisPlacement": "auto",
+              "barAlignment": 0,
+              "drawStyle": "line",
+              "fillOpacity": 0,
+              "gradientMode": "none",
+              "hideFrom": {
+                "legend": false,
+                "tooltip": false,
+                "viz": false
+              },
+              "lineInterpolation": "linear",
+              "lineWidth": 1,
+              "pointSize": 5,
+              "scaleDistribution": {
+                "type": "linear"
+              },
+              "showPoints": "auto",
+              "spanNulls": false,
+              "stacking": {
+                "group": "A",
+                "mode": "none"
+              },
+              "thresholdsStyle": {
+                "mode": "off"
+              }
+            },
+            "mappings": [],
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "green",
+                  "value": null
+                },
+                {
+                  "color": "red",
+                  "value": 80
+                }
+              ]
+            }
+          },
+          "overrides": []
+        },
+        "gridPos": {
+          "h": 8,
+          "w": 12,
+          "x": 0,
+          "y": 40
+        },
+        "id": 11,
+        "options": {
+          "legend": {
+            "calcs": [
+              "mean",
+              "max"
+            ],
+            "displayMode": "table",
+            "placement": "bottom",
+            "showLegend": true
+          },
+          "tooltip": {
+            "mode": "multi",
+            "sort": "none"
+          }
+        },
+        "targets": [
+          {
+            "datasource": {
+              "type": "prometheus",
+              "uid": "devgwrftbmx34e"
+            },
+            "editorMode": "code",
+            "expr": "sum(increase(http_server_requests_seconds_count{service=~\"core-gateway\", uri!~\"/actuator.*\", status=~\"2\\\\d\\\\d\"}[30s])) by (service)",
+            "legendFormat": "2xx",
+            "range": true,
+            "refId": "A"
+          },
+          {
+            "datasource": {
+              "type": "prometheus",
+              "uid": "devgwrftbmx34e"
+            },
+            "editorMode": "code",
+            "expr": "sum(increase(http_server_requests_seconds_count{service=~\"core-gateway\", uri!~\"/actuator.*\", status=~\"3\\\\d\\\\d\"}[30s])) by (service)",
+            "hide": false,
+            "legendFormat": "3xx",
+            "range": true,
+            "refId": "B"
+          },
+          {
+            "datasource": {
+              "type": "prometheus",
+              "uid": "devgwrftbmx34e"
+            },
+            "editorMode": "code",
+            "expr": "sum(increase(http_server_requests_seconds_count{service=~\"core-gateway\", uri!~\"/actuator.*\", status=~\"4\\\\d\\\\d\"}[30s])) by (service)",
+            "hide": false,
+            "legendFormat": "4xx",
+            "range": true,
+            "refId": "C"
+          },
+          {
+            "datasource": {
+              "type": "prometheus",
+              "uid": "devgwrftbmx34e"
+            },
+            "editorMode": "code",
+            "expr": "sum(increase(http_server_requests_seconds_count{service=~\"core-gateway\", uri!~\"/actuator.*\", status=~\"5\\\\d\\\\d\"}[30s])) by (service)",
+            "hide": false,
+            "legendFormat": "5xx",
+            "range": true,
+            "refId": "D"
+          }
+        ],
+        "title": "core-gateway by status",
+        "type": "timeseries"
+      },
+      {
+        "datasource": {
+          "type": "prometheus",
+          "uid": "devgwrftbmx34e"
+        },
+        "fieldConfig": {
+          "defaults": {
+            "color": {
+              "mode": "palette-classic"
+            },
+            "custom": {
+              "axisLabel": "",
+              "axisPlacement": "auto",
+              "barAlignment": 0,
+              "drawStyle": "line",
+              "fillOpacity": 0,
+              "gradientMode": "none",
+              "hideFrom": {
+                "legend": false,
+                "tooltip": false,
+                "viz": false
+              },
+              "lineInterpolation": "linear",
+              "lineWidth": 1,
+              "pointSize": 5,
+              "scaleDistribution": {
+                "type": "linear"
+              },
+              "showPoints": "auto",
+              "spanNulls": false,
+              "stacking": {
+                "group": "A",
+                "mode": "none"
+              },
+              "thresholdsStyle": {
+                "mode": "off"
+              }
+            },
+            "mappings": [],
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "green",
+                  "value": null
+                },
+                {
+                  "color": "red",
+                  "value": 80
+                }
+              ]
+            }
+          },
+          "overrides": []
+        },
+        "gridPos": {
+          "h": 8,
+          "w": 12,
+          "x": 12,
+          "y": 40
+        },
+        "id": 12,
+        "options": {
+          "legend": {
+            "calcs": [
+              "mean",
+              "max"
+            ],
+            "displayMode": "table",
+            "placement": "bottom",
+            "showLegend": true
+          },
+          "tooltip": {
+            "mode": "multi",
+            "sort": "none"
+          }
+        },
+        "targets": [
+          {
+            "datasource": {
+              "type": "prometheus",
+              "uid": "devgwrftbmx34e"
+            },
+            "editorMode": "code",
+            "expr": "sum(increase(http_server_requests_seconds_count{service=~\"internal-gateway\", uri!~\"/actuator.*\", status=~\"2\\\\d\\\\d\"}[30s])) by (service)",
+            "legendFormat": "2xx",
+            "range": true,
+            "refId": "A"
+          },
+          {
+            "datasource": {
+              "type": "prometheus",
+              "uid": "devgwrftbmx34e"
+            },
+            "editorMode": "code",
+            "expr": "sum(increase(http_server_requests_seconds_count{service=~\"internal-gateway\", uri!~\"/actuator.*\", status=~\"3\\\\d\\\\d\"}[30s])) by (service)",
+            "hide": false,
+            "legendFormat": "3xx",
+            "range": true,
+            "refId": "B"
+          },
+          {
+            "datasource": {
+              "type": "prometheus",
+              "uid": "devgwrftbmx34e"
+            },
+            "editorMode": "code",
+            "expr": "sum(increase(http_server_requests_seconds_count{service=~\"internal-gateway\", uri!~\"/actuator.*\", status=~\"4\\\\d\\\\d\"}[30s])) by (service)",
+            "hide": false,
+            "legendFormat": "4xx",
+            "range": true,
+            "refId": "C"
+          },
+          {
+            "datasource": {
+              "type": "prometheus",
+              "uid": "devgwrftbmx34e"
+            },
+            "editorMode": "code",
+            "expr": "sum(increase(http_server_requests_seconds_count{service=~\"internal-gateway\", uri!~\"/actuator.*\", status=~\"5\\\\d\\\\d\"}[30s])) by (service)",
+            "hide": false,
+            "legendFormat": "5xx",
+            "range": true,
+            "refId": "D"
+          }
+        ],
+        "title": "internal-gateway by status",
+        "type": "timeseries"
+      },
+      {
+        "collapsed": false,
+        "gridPos": {
+          "h": 1,
+          "w": 24,
+          "x": 0,
+          "y": 48
+        },
+        "id": 14,
+        "panels": [],
+        "title": "Internal Service",
+        "type": "row"
+      },
+      {
+        "datasource": {
+          "type": "prometheus",
+          "uid": "devgwrftbmx34e"
+        },
+        "fieldConfig": {
+          "defaults": {
+            "color": {
+              "mode": "palette-classic"
+            },
+            "custom": {
+              "axisLabel": "",
+              "axisPlacement": "auto",
+              "barAlignment": 0,
+              "drawStyle": "line",
+              "fillOpacity": 0,
+              "gradientMode": "none",
+              "hideFrom": {
+                "legend": false,
+                "tooltip": false,
+                "viz": false
+              },
+              "lineInterpolation": "linear",
+              "lineWidth": 1,
+              "pointSize": 5,
+              "scaleDistribution": {
+                "type": "linear"
+              },
+              "showPoints": "auto",
+              "spanNulls": false,
+              "stacking": {
+                "group": "A",
+                "mode": "none"
+              },
+              "thresholdsStyle": {
+                "mode": "off"
+              }
+            },
+            "mappings": [],
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "green",
+                  "value": null
+                },
+                {
+                  "color": "red",
+                  "value": 80
+                }
+              ]
+            }
+          },
+          "overrides": []
+        },
+        "gridPos": {
+          "h": 8,
+          "w": 12,
+          "x": 0,
+          "y": 49
+        },
+        "id": 16,
+        "options": {
+          "legend": {
+            "calcs": [
+              "mean",
+              "max"
+            ],
+            "displayMode": "table",
+            "placement": "bottom",
+            "showLegend": true,
+            "sortBy": "Max",
+            "sortDesc": true
+          },
+          "tooltip": {
+            "mode": "multi",
+            "sort": "none"
+          }
+        },
+        "targets": [
+          {
+            "datasource": {
+              "type": "prometheus",
+              "uid": "devgwrftbmx34e"
+            },
+            "editorMode": "code",
+            "expr": "sum(increase(http_server_requests_seconds_count{service!~\".*-gateway|connect-server\", from_service!~\".*-gateway\", uri!~\"/actuator.*\", status=~\"2\\\\d\\\\d\"}[30s]))",
+            "legendFormat": "2xx",
+            "range": true,
+            "refId": "A"
+          },
+          {
+            "datasource": {
+              "type": "prometheus",
+              "uid": "devgwrftbmx34e"
+            },
+            "editorMode": "code",
+            "expr": "sum(increase(http_server_requests_seconds_count{service!~\".*-gateway|connect-server\", from_service!~\".*-gateway\", uri!~\"/actuator.*\", status=~\"3\\\\d\\\\d\"}[30s]))",
+            "hide": false,
+            "legendFormat": "3xx",
+            "range": true,
+            "refId": "B"
+          },
+          {
+            "datasource": {
+              "type": "prometheus",
+              "uid": "devgwrftbmx34e"
+            },
+            "editorMode": "code",
+            "expr": "sum(increase(http_server_requests_seconds_count{service!~\".*-gateway|connect-server\", from_service!~\".*-gateway\", uri!~\"/actuator.*\", status=~\"4\\\\d\\\\d\"}[30s]))",
+            "hide": false,
+            "legendFormat": "4xx",
+            "range": true,
+            "refId": "C"
+          },
+          {
+            "datasource": {
+              "type": "prometheus",
+              "uid": "devgwrftbmx34e"
+            },
+            "editorMode": "code",
+            "expr": "sum(increase(http_server_requests_seconds_count{service!~\".*-gateway|connect-server\", from_service!~\".*-gateway\", uri!~\"/actuator.*\", status=~\"5\\\\d\\\\d\"}[30s]))",
+            "hide": false,
+            "legendFormat": "5xx",
+            "range": true,
+            "refId": "D"
+          }
+        ],
+        "title": "internal service call count by status",
+        "type": "timeseries"
+      },
+      {
+        "datasource": {
+          "type": "prometheus",
+          "uid": "devgwrftbmx34e"
+        },
+        "fieldConfig": {
+          "defaults": {
+            "color": {
+              "mode": "palette-classic"
+            },
+            "custom": {
+              "axisLabel": "",
+              "axisPlacement": "auto",
+              "barAlignment": 0,
+              "drawStyle": "line",
+              "fillOpacity": 0,
+              "gradientMode": "none",
+              "hideFrom": {
+                "legend": false,
+                "tooltip": false,
+                "viz": false
+              },
+              "lineInterpolation": "linear",
+              "lineWidth": 1,
+              "pointSize": 5,
+              "scaleDistribution": {
+                "type": "linear"
+              },
+              "showPoints": "auto",
+              "spanNulls": false,
+              "stacking": {
+                "group": "A",
+                "mode": "none"
+              },
+              "thresholdsStyle": {
+                "mode": "off"
+              }
+            },
+            "mappings": [],
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "green",
+                  "value": null
+                },
+                {
+                  "color": "red",
+                  "value": 80
+                }
+              ]
+            }
+          },
+          "overrides": []
+        },
+        "gridPos": {
+          "h": 8,
+          "w": 12,
+          "x": 12,
+          "y": 49
+        },
+        "id": 17,
+        "options": {
+          "legend": {
+            "calcs": [
+              "mean",
+              "max"
+            ],
+            "displayMode": "table",
+            "placement": "bottom",
+            "showLegend": true,
+            "sortBy": "Max",
+            "sortDesc": true
+          },
+          "tooltip": {
+            "mode": "multi",
+            "sort": "desc"
+          }
+        },
+        "targets": [
+          {
+            "datasource": {
+              "type": "prometheus",
+              "uid": "devgwrftbmx34e"
+            },
+            "editorMode": "code",
+            "expr": "sum(increase(http_server_requests_seconds_count{service!~\".*-gateway|connect-server\", from_service!~\".*-gateway\", uri!~\"/actuator.*\", spring_boot_version=~\".+\"}[30s])) by (service)",
+            "legendFormat": "{{service}}",
+            "range": true,
+            "refId": "A"
+          }
+        ],
+        "title": "internal service call count by service",
+        "type": "timeseries"
+      },
+      {
+        "datasource": {
+          "type": "prometheus",
+          "uid": "devgwrftbmx34e"
+        },
+        "fieldConfig": {
+          "defaults": {
+            "color": {
+              "mode": "palette-classic"
+            },
+            "custom": {
+              "axisLabel": "",
+              "axisPlacement": "auto",
+              "barAlignment": 0,
+              "drawStyle": "line",
+              "fillOpacity": 0,
+              "gradientMode": "none",
+              "hideFrom": {
+                "legend": false,
+                "tooltip": false,
+                "viz": false
+              },
+              "lineInterpolation": "linear",
+              "lineWidth": 1,
+              "pointSize": 5,
+              "scaleDistribution": {
+                "type": "linear"
+              },
+              "showPoints": "auto",
+              "spanNulls": false,
+              "stacking": {
+                "group": "A",
+                "mode": "none"
+              },
+              "thresholdsStyle": {
+                "mode": "off"
+              }
+            },
+            "mappings": [],
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "green",
+                  "value": null
+                },
+                {
+                  "color": "red",
+                  "value": 80
+                }
+              ]
+            }
+          },
+          "overrides": []
+        },
+        "gridPos": {
+          "h": 8,
+          "w": 12,
+          "x": 0,
+          "y": 57
+        },
+        "id": 19,
+        "options": {
+          "legend": {
+            "calcs": [
+              "mean",
+              "max"
+            ],
+            "displayMode": "table",
+            "placement": "bottom",
+            "showLegend": true,
+            "sortBy": "Max",
+            "sortDesc": true
+          },
+          "tooltip": {
+            "mode": "multi",
+            "sort": "desc"
+          }
+        },
+        "targets": [
+          {
+            "datasource": {
+              "type": "prometheus",
+              "uid": "devgwrftbmx34e"
+            },
+            "editorMode": "code",
+            "expr": "sum(increase(http_server_requests_seconds_count{service!~\".*-gateway|connect-server\", from_service!~\".*-gateway|unknown\", uri!~\"/actuator.*\", spring_boot_version=~\".+\"}[30s])) by (from_service, service)",
+            "legendFormat": "{{from_service}} to {{service}}",
+            "range": true,
+            "refId": "A"
+          }
+        ],
+        "title": "internal service call count by from_service to service",
+        "type": "timeseries"
+      },
+      {
+        "datasource": {
+          "type": "prometheus",
+          "uid": "devgwrftbmx34e"
+        },
+        "fieldConfig": {
+          "defaults": {
+            "color": {
+              "mode": "palette-classic"
+            },
+            "custom": {
+              "axisLabel": "",
+              "axisPlacement": "auto",
+              "barAlignment": 0,
+              "drawStyle": "line",
+              "fillOpacity": 0,
+              "gradientMode": "none",
+              "hideFrom": {
+                "legend": false,
+                "tooltip": false,
+                "viz": false
+              },
+              "lineInterpolation": "linear",
+              "lineWidth": 1,
+              "pointSize": 5,
+              "scaleDistribution": {
+                "type": "linear"
+              },
+              "showPoints": "auto",
+              "spanNulls": false,
+              "stacking": {
+                "group": "A",
+                "mode": "none"
+              },
+              "thresholdsStyle": {
+                "mode": "off"
+              }
+            },
+            "mappings": [],
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "green",
+                  "value": null
+                },
+                {
+                  "color": "red",
+                  "value": 80
+                }
+              ]
+            }
+          },
+          "overrides": []
+        },
+        "gridPos": {
+          "h": 8,
+          "w": 12,
+          "x": 12,
+          "y": 57
+        },
+        "id": 18,
+        "options": {
+          "legend": {
+            "calcs": [
+              "mean",
+              "max"
+            ],
+            "displayMode": "table",
+            "placement": "bottom",
+            "showLegend": true,
+            "sortBy": "Max",
+            "sortDesc": true
+          },
+          "tooltip": {
+            "mode": "multi",
+            "sort": "desc"
+          }
+        },
+        "targets": [
+          {
+            "datasource": {
+              "type": "prometheus",
+              "uid": "devgwrftbmx34e"
+            },
+            "editorMode": "code",
+            "expr": "sum(increase(http_server_requests_seconds_count{service!~\".*-gateway|connect-server\", from_service!~\".*-gateway\", uri!~\"/actuator.*\", spring_boot_version=~\".+\"}[30s])) by (from_service)",
+            "legendFormat": "{{from_service}}",
+            "range": true,
+            "refId": "A"
+          }
+        ],
+        "title": "internal service call count by from_service",
+        "type": "timeseries"
+      }
+    ],
+    "refresh": "1m",
+    "schemaVersion": 41,
+    "style": "dark",
+    "tags": [
+      "service"
+    ],
+    "templating": {
+      "list": []
+    },
+    "time": {
+      "from": "now-1h",
+      "to": "now"
+    },
+    "timepicker": {},
+    "timezone": "",
+    "title": "[Service] Place Global Service Dashboard",
+    "weekStart": ""
+  }
+}
