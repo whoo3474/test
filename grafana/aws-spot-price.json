@@ -1,0 +1,2410 @@
+{
+  "apiVersion": "dashboard.grafana.app/v1beta1",
+  "kind": "Dashboard",
+  "metadata": {
+    "name": "92429ecf-18fe-4334-909c-b2cc72ce7467"
+  },
+  "spec": {
+    "annotations": {
+      "list": [
+        {
+          "builtIn": 1,
+          "datasource": {
+            "type": "grafana",
+            "uid": "-- Grafana --"
+          },
+          "enable": true,
+          "hide": true,
+          "iconColor": "rgba(0, 211, 255, 1)",
+          "name": "Annotations \u0026 Alerts",
+          "target": {
+            "limit": 100,
+            "matchAny": false,
+            "tags": [],
+            "type": "dashboard"
+          },
+          "type": "dashboard"
+        }
+      ]
+    },
+    "editable": true,
+    "fiscalYearStartMonth": 0,
+    "graphTooltip": 0,
+    "iteration": 1724295262319,
+    "links": [],
+    "liveNow": false,
+    "panels": [
+      {
+        "collapsed": false,
+        "datasource": {
+          "type": "prometheus",
+          "uid": "devgwrftbmx34e"
+        },
+        "gridPos": {
+          "h": 1,
+          "w": 24,
+          "x": 0,
+          "y": 0
+        },
+        "id": 26,
+        "panels": [],
+        "title": "Summary",
+        "type": "row"
+      },
+      {
+        "datasource": {
+          "type": "prometheus",
+          "uid": "devgwrftbmx34e"
+        },
+        "fieldConfig": {
+          "defaults": {
+            "color": {
+              "mode": "thresholds"
+            },
+            "mappings": [],
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "green",
+                  "value": null
+                },
+                {
+                  "color": "red",
+                  "value": 80
+                }
+              ]
+            }
+          },
+          "overrides": []
+        },
+        "gridPos": {
+          "h": 9,
+          "w": 8,
+          "x": 0,
+          "y": 1
+        },
+        "id": 34,
+        "options": {
+          "colorMode": "value",
+          "graphMode": "area",
+          "justifyMode": "center",
+          "orientation": "vertical",
+          "reduceOptions": {
+            "calcs": [
+              "lastNotNull"
+            ],
+            "fields": "",
+            "values": false
+          },
+          "textMode": "auto"
+        },
+        "pluginVersion": "8.5.3",
+        "targets": [
+          {
+            "datasource": {
+              "type": "prometheus",
+              "uid": "devgwrftbmx34e"
+            },
+            "editorMode": "code",
+            "exemplar": true,
+            "expr": "sum(kube_node_status_condition{condition=\"Ready\", status=\"true\"})",
+            "instant": false,
+            "interval": "",
+            "legendFormat": "READY",
+            "range": true,
+            "refId": "A"
+          },
+          {
+            "datasource": {
+              "type": "prometheus",
+              "uid": "devgwrftbmx34e"
+            },
+            "editorMode": "code",
+            "exemplar": true,
+            "expr": "sum(kube_node_status_condition{condition!=\"Ready\", status=\"true\"})",
+            "hide": false,
+            "instant": false,
+            "interval": "",
+            "legendFormat": "NOT READY",
+            "range": true,
+            "refId": "B"
+          }
+        ],
+        "title": "Node Status",
+        "transformations": [],
+        "type": "stat"
+      },
+      {
+        "datasource": {
+          "type": "prometheus",
+          "uid": "devgwrftbmx34e"
+        },
+        "fieldConfig": {
+          "defaults": {
+            "color": {
+              "mode": "thresholds"
+            },
+            "decimals": 3,
+            "mappings": [
+              {
+                "options": {
+                  "pattern": "(.*)",
+                  "result": {
+                    "index": 0,
+                    "text": "$ $1"
+                  }
+                },
+                "type": "regex"
+              }
+            ],
+            "thresholds": {
+              "mode": "percentage",
+              "steps": [
+                {
+                  "color": "green",
+                  "value": null
+                },
+                {
+                  "color": "orange",
+                  "value": 70
+                },
+                {
+                  "color": "red",
+                  "value": 85
+                }
+              ]
+            },
+            "unit": "locale"
+          },
+          "overrides": []
+        },
+        "gridPos": {
+          "h": 9,
+          "w": 8,
+          "x": 8,
+          "y": 1
+        },
+        "id": 14,
+        "options": {
+          "colorMode": "value",
+          "graphMode": "none",
+          "justifyMode": "center",
+          "orientation": "auto",
+          "reduceOptions": {
+            "calcs": [
+              "lastNotNull"
+            ],
+            "fields": "",
+            "values": false
+          },
+          "text": {
+            "valueSize": 50
+          },
+          "textMode": "auto"
+        },
+        "pluginVersion": "8.5.3",
+        "targets": [
+          {
+            "datasource": {
+              "type": "prometheus",
+              "uid": "devgwrftbmx34e"
+            },
+            "editorMode": "code",
+            "exemplar": true,
+            "expr": "sum(label_replace(label_replace(kube_node_labels, \"availability_zone\", \"$1\", \"label_failure_domain_beta_kubernetes_io_zone\", \"(.+)\"), \"instance_type\", \"$1\", \"label_beta_kubernetes_io_instance_type\", \"(.+)\") * on(location, availability_zone, instance_type) group_left aws_pricing_ec2{instance_lifecycle=\"spot\"}) by (location) * 24 * 31",
+            "interval": "",
+            "legendFormat": "SPOT 이용금액 {{location}}",
+            "range": true,
+            "refId": "A"
+          },
+          {
+            "datasource": {
+              "type": "prometheus",
+              "uid": "devgwrftbmx34e"
+            },
+            "editorMode": "code",
+            "expr": "sum(label_replace(label_replace(kube_node_labels, \"availability_zone\", \"$1\", \"label_failure_domain_beta_kubernetes_io_zone\", \"(.+)\"), \"instance_type\", \"$1\", \"label_beta_kubernetes_io_instance_type\", \"(.+)\") * on(location, availability_zone, instance_type) group_left aws_pricing_ec2{instance_lifecycle=\"ondemand\"}) by (location) * 24 * 31",
+            "hide": false,
+            "legendFormat": "OnDemand로 환산 금액 {{location}}",
+            "range": true,
+            "refId": "B"
+          }
+        ],
+        "title": "SPOT 예상 금액 / 월",
+        "type": "stat"
+      },
+      {
+        "datasource": {
+          "type": "prometheus",
+          "uid": "devgwrftbmx34e"
+        },
+        "fieldConfig": {
+          "defaults": {
+            "color": {
+              "mode": "palette-classic"
+            },
+            "custom": {
+              "axisLabel": "",
+              "axisPlacement": "auto",
+              "barAlignment": 0,
+              "drawStyle": "line",
+              "fillOpacity": 0,
+              "gradientMode": "none",
+              "hideFrom": {
+                "legend": false,
+                "tooltip": false,
+                "viz": false
+              },
+              "lineInterpolation": "linear",
+              "lineStyle": {
+                "fill": "solid"
+              },
+              "lineWidth": 1,
+              "pointSize": 5,
+              "scaleDistribution": {
+                "type": "linear"
+              },
+              "showPoints": "auto",
+              "spanNulls": true,
+              "stacking": {
+                "group": "A",
+                "mode": "none"
+              },
+              "thresholdsStyle": {
+                "mode": "off"
+              }
+            },
+            "mappings": [],
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "green",
+                  "value": null
+                },
+                {
+                  "color": "red",
+                  "value": 80
+                }
+              ]
+            },
+            "unit": "currencyUSD"
+          },
+          "overrides": []
+        },
+        "gridPos": {
+          "h": 9,
+          "w": 8,
+          "x": 16,
+          "y": 1
+        },
+        "id": 36,
+        "options": {
+          "legend": {
+            "calcs": [
+              "lastNotNull"
+            ],
+            "displayMode": "table",
+            "placement": "bottom",
+            "showLegend": true
+          },
+          "tooltip": {
+            "mode": "single",
+            "sort": "none"
+          }
+        },
+        "targets": [
+          {
+            "datasource": {
+              "type": "prometheus",
+              "uid": "devgwrftbmx34e"
+            },
+            "editorMode": "code",
+            "exemplar": false,
+            "expr": "sum(label_replace(label_replace(kube_node_labels, \"availability_zone\", \"$1\", \"label_failure_domain_beta_kubernetes_io_zone\", \"(.+)\"), \"instance_type\", \"$1\", \"label_beta_kubernetes_io_instance_type\", \"(.+)\") * on(location, availability_zone, instance_type) group_left aws_pricing_ec2{instance_lifecycle=\"spot\"}) by (location, availability_zone)",
+            "instant": false,
+            "interval": "",
+            "intervalFactor": 1,
+            "legendFormat": "{{location}} - {{availability_zone}}",
+            "refId": "A"
+          }
+        ],
+        "title": "시간당 스팟 비용 변화",
+        "type": "timeseries"
+      },
+      {
+        "collapsed": false,
+        "datasource": {
+          "type": "prometheus",
+          "uid": "devgwrftbmx34e"
+        },
+        "gridPos": {
+          "h": 1,
+          "w": 24,
+          "x": 0,
+          "y": 10
+        },
+        "id": 17,
+        "panels": [],
+        "title": "\bEC2 System Utilization",
+        "type": "row"
+      },
+      {
+        "datasource": {
+          "type": "prometheus",
+          "uid": "devgwrftbmx34e"
+        },
+        "fieldConfig": {
+          "defaults": {
+            "color": {
+              "mode": "palette-classic"
+            },
+            "custom": {
+              "axisLabel": "",
+              "axisPlacement": "auto",
+              "barAlignment": 0,
+              "drawStyle": "line",
+              "fillOpacity": 0,
+              "gradientMode": "none",
+              "hideFrom": {
+                "legend": false,
+                "tooltip": false,
+                "viz": false
+              },
+              "lineInterpolation": "linear",
+              "lineWidth": 1,
+              "pointSize": 5,
+              "scaleDistribution": {
+                "type": "linear"
+              },
+              "showPoints": "auto",
+              "spanNulls": false,
+              "stacking": {
+                "group": "A",
+                "mode": "none"
+              },
+              "thresholdsStyle": {
+                "mode": "off"
+              }
+            },
+            "mappings": [],
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "green",
+                  "value": null
+                },
+                {
+                  "color": "red",
+                  "value": 80
+                }
+              ]
+            }
+          },
+          "overrides": []
+        },
+        "gridPos": {
+          "h": 8,
+          "w": 12,
+          "x": 0,
+          "y": 11
+        },
+        "id": 19,
+        "options": {
+          "legend": {
+            "calcs": [
+              "mean"
+            ],
+            "displayMode": "table",
+            "placement": "bottom",
+            "showLegend": true,
+            "sortBy": "Mean",
+            "sortDesc": true
+          },
+          "tooltip": {
+            "mode": "single",
+            "sort": "none"
+          }
+        },
+        "targets": [
+          {
+            "datasource": {
+              "type": "prometheus",
+              "uid": "devgwrftbmx34e"
+            },
+            "editorMode": "code",
+            "exemplar": true,
+            "expr": "sum(node_load5{app=\"node-exporter\"} * on(instance) group_left(nodename, provisioner) (node_uname_info{app=\"node-exporter\"} * on (nodename) group_left(provisioner) label_replace(clamp_max(karpenter_nodes_total_pod_requests{resource_type=\"memory\", capacity_type=~\".*\", provisioner=~\".*\", node_name=~\".*\", provisioner!=\"\"}, 0) + 1, \"nodename\", \"$1\", \"node_name\", \"(.*)\"))) by (nodename, provisioner)",
+            "interval": "",
+            "legendFormat": "{{nodename}} - {{ provisioner }}",
+            "range": true,
+            "refId": "A"
+          }
+        ],
+        "title": "System Load",
+        "type": "timeseries"
+      },
+      {
+        "datasource": {
+          "type": "prometheus",
+          "uid": "devgwrftbmx34e"
+        },
+        "fieldConfig": {
+          "defaults": {
+            "color": {
+              "mode": "palette-classic"
+            },
+            "custom": {
+              "axisLabel": "",
+              "axisPlacement": "auto",
+              "barAlignment": 0,
+              "drawStyle": "line",
+              "fillOpacity": 0,
+              "gradientMode": "none",
+              "hideFrom": {
+                "legend": false,
+                "tooltip": false,
+                "viz": false
+              },
+              "lineInterpolation": "linear",
+              "lineStyle": {
+                "fill": "solid"
+              },
+              "lineWidth": 1,
+              "pointSize": 5,
+              "scaleDistribution": {
+                "type": "linear"
+              },
+              "showPoints": "auto",
+              "spanNulls": false,
+              "stacking": {
+                "group": "A",
+                "mode": "none"
+              },
+              "thresholdsStyle": {
+                "mode": "off"
+              }
+            },
+            "mappings": [],
+            "max": 100,
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "green",
+                  "value": null
+                },
+                {
+                  "color": "red",
+                  "value": 80
+                }
+              ]
+            },
+            "unit": "percent"
+          },
+          "overrides": []
+        },
+        "gridPos": {
+          "h": 8,
+          "w": 12,
+          "x": 12,
+          "y": 11
+        },
+        "id": 20,
+        "options": {
+          "legend": {
+            "calcs": [
+              "lastNotNull"
+            ],
+            "displayMode": "table",
+            "placement": "bottom",
+            "showLegend": true,
+            "sortBy": "Last *",
+            "sortDesc": true
+          },
+          "tooltip": {
+            "mode": "single",
+            "sort": "none"
+          }
+        },
+        "targets": [
+          {
+            "datasource": {
+              "type": "prometheus",
+              "uid": "devgwrftbmx34e"
+            },
+            "editorMode": "code",
+            "exemplar": true,
+            "expr": "100 - ((node_filesystem_free_bytes{mountpoint=\"/\"} / node_filesystem_size_bytes{mountpoint=\"/\"}) * 100) * on(instance) group_left(nodename, provisioner) (node_uname_info{app=\"node-exporter\"} * on (nodename) group_left(provisioner) label_replace(clamp_max(karpenter_nodes_total_pod_requests{resource_type=\"memory\", capacity_type=~\".*\", provisioner=~\".*\", node_name=~\".*\", provisioner_name!=\"N/A\"}, 0) + 1, \"nodename\", \"$1\", \"node_name\", \"(.*)\")) ",
+            "hide": false,
+            "interval": "",
+            "legendFormat": "{{nodename}} - {{ provisioner }}",
+            "range": true,
+            "refId": "A"
+          }
+        ],
+        "title": "Disk Usage",
+        "transformations": [],
+        "type": "timeseries"
+      },
+      {
+        "collapsed": false,
+        "datasource": {
+          "type": "prometheus",
+          "uid": "devgwrftbmx34e"
+        },
+        "gridPos": {
+          "h": 1,
+          "w": 24,
+          "x": 0,
+          "y": 19
+        },
+        "id": 9,
+        "panels": [],
+        "title": "EC2 Cost Utilization",
+        "type": "row"
+      },
+      {
+        "datasource": {
+          "type": "prometheus",
+          "uid": "devgwrftbmx34e"
+        },
+        "description": "EC2의 자원을 아낌없이 잘 사용하고 있는지를 확인 하고 각 EC2의 스팟 가격을 확인 하는 테이블",
+        "fieldConfig": {
+          "defaults": {
+            "custom": {
+              "align": "auto",
+              "cellOptions": {
+                "type": "auto"
+              },
+              "filterable": true,
+              "inspect": false
+            },
+            "mappings": [
+              {
+                "options": {
+                  "pattern": "(ap-northeast|us-east)-\\d(\\w)$",
+                  "result": {
+                    "index": 0,
+                    "text": "$2"
+                  }
+                },
+                "type": "regex"
+              },
+              {
+                "options": {
+                  "pattern": "(.*).ap-northeast-2.compute.internal",
+                  "result": {
+                    "index": 1,
+                    "text": "$1"
+                  }
+                },
+                "type": "regex"
+              }
+            ],
+            "max": 1,
+            "thresholds": {
+              "mode": "percentage",
+              "steps": [
+                {
+                  "color": "dark-red",
+                  "value": null
+                },
+                {
+                  "color": "#EAB839",
+                  "value": 50
+                },
+                {
+                  "color": "green",
+                  "value": 90
+                }
+              ]
+            },
+            "unit": "none"
+          },
+          "overrides": [
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "label_beta_kubernetes_io_instance_type"
+              },
+              "properties": [
+                {
+                  "id": "custom.width",
+                  "value": 300
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "availabiliy zone"
+              },
+              "properties": [
+                {
+                  "id": "custom.width",
+                  "value": 193
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "instance_type"
+              },
+              "properties": [
+                {
+                  "id": "custom.width",
+                  "value": 133
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "availability_zone"
+              },
+              "properties": [
+                {
+                  "id": "custom.width",
+                  "value": 149
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "node"
+              },
+              "properties": [
+                {
+                  "id": "custom.width",
+                  "value": 121
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "instance_cpu"
+              },
+              "properties": [
+                {
+                  "id": "custom.width",
+                  "value": 118
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "bandwidth"
+              },
+              "properties": [
+                {
+                  "id": "custom.width",
+                  "value": 97
+                },
+                {
+                  "id": "unit",
+                  "value": "MBs"
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "memory"
+              },
+              "properties": [
+                {
+                  "id": "custom.width",
+                  "value": 92
+                },
+                {
+                  "id": "unit",
+                  "value": "decmbytes"
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "vcpu"
+              },
+              "properties": [
+                {
+                  "id": "custom.width",
+                  "value": 62
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "provisioner"
+              },
+              "properties": [
+                {
+                  "id": "custom.width",
+                  "value": 157
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "saving"
+              },
+              "properties": [
+                {
+                  "id": "custom.width",
+                  "value": 84
+                },
+                {
+                  "id": "mappings",
+                  "value": []
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "az"
+              },
+              "properties": [
+                {
+                  "id": "custom.width",
+                  "value": 57
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "saving rate"
+              },
+              "properties": [
+                {
+                  "id": "unit",
+                  "value": "percentunit"
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "spot price"
+              },
+              "properties": [
+                {
+                  "id": "custom.width",
+                  "value": 102
+                },
+                {
+                  "id": "unit",
+                  "value": "currencyUSD"
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "saving"
+              },
+              "properties": [
+                {
+                  "id": "custom.hidden",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "saving rate"
+              },
+              "properties": [
+                {
+                  "id": "custom.hidden",
+                  "value": false
+                },
+                {
+                  "id": "custom.cellOptions",
+                  "value": {
+                    "mode": "gradient",
+                    "type": "color-background"
+                  }
+                },
+                {
+                  "id": "thresholds",
+                  "value": {
+                    "mode": "percentage",
+                    "steps": [
+                      {
+                        "color": "dark-red",
+                        "value": null
+                      },
+                      {
+                        "color": "transparent",
+                        "value": 70
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "spot price"
+              },
+              "properties": [
+                {
+                  "id": "custom.hidden",
+                  "value": false
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "ondemand price"
+              },
+              "properties": [
+                {
+                  "id": "custom.hidden",
+                  "value": false
+                },
+                {
+                  "id": "unit",
+                  "value": "currencyUSD"
+                },
+                {
+                  "id": "custom.width",
+                  "value": 140
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "Memory Utilization Rate"
+              },
+              "properties": [
+                {
+                  "id": "custom.cellOptions",
+                  "value": {
+                    "mode": "gradient",
+                    "type": "gauge"
+                  }
+                },
+                {
+                  "id": "unit",
+                  "value": "percentunit"
+                },
+                {
+                  "id": "custom.width",
+                  "value": 300
+                },
+                {
+                  "id": "custom.filterable"
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "saving rate"
+              },
+              "properties": [
+                {
+                  "id": "custom.filterable",
+                  "value": false
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "CPU Utilization Rate"
+              },
+              "properties": [
+                {
+                  "id": "custom.cellOptions",
+                  "value": {
+                    "mode": "gradient",
+                    "type": "gauge"
+                  }
+                },
+                {
+                  "id": "unit",
+                  "value": "percentunit"
+                },
+                {
+                  "id": "custom.width",
+                  "value": 300
+                }
+              ]
+            }
+          ]
+        },
+        "gridPos": {
+          "h": 11,
+          "w": 24,
+          "x": 0,
+          "y": 20
+        },
+        "id": 11,
+        "options": {
+          "footer": {
+            "enablePagination": false,
+            "fields": "",
+            "reducer": [
+              "sum"
+            ],
+            "show": false
+          },
+          "showHeader": true,
+          "sortBy": [
+            {
+              "desc": false,
+              "displayName": "Memory Utilization Rate"
+            }
+          ]
+        },
+        "pluginVersion": "8.5.3",
+        "targets": [
+          {
+            "datasource": {
+              "type": "prometheus",
+              "uid": "devgwrftbmx34e"
+            },
+            "editorMode": "code",
+            "exemplar": false,
+            "expr": "label_replace((karpenter_nodes_total_pod_requests{resource_type=\"memory\", capacity_type=~\".*\", provisioner=~\".*\", node_name=~\".*\", provisioner!=\"\"} / karpenter_nodes_allocatable{provisioner!=\"\", resource_type=\"memory\", capacity_type=~\".*\", node_name=~\".*\"}), \"node\", \"$1\", \"node_name\", \"(.*)\")",
+            "format": "table",
+            "hide": false,
+            "instant": true,
+            "interval": "",
+            "legendFormat": "",
+            "range": false,
+            "refId": "karpenter"
+          },
+          {
+            "datasource": {
+              "type": "prometheus",
+              "uid": "devgwrftbmx34e"
+            },
+            "editorMode": "code",
+            "exemplar": false,
+            "expr": "label_replace(label_replace(kube_node_labels, \"availability_zone\", \"$1\", \"label_failure_domain_beta_kubernetes_io_zone\", \"(.+)\"), \"instance_type\", \"$1\", \"label_beta_kubernetes_io_instance_type\", \"(.+)\") * on(availability_zone, instance_type) group_left aws_pricing_ec2{instance_lifecycle=\"spot\"} ",
+            "format": "table",
+            "hide": false,
+            "instant": true,
+            "interval": "",
+            "legendFormat": "",
+            "range": false,
+            "refId": "spot"
+          },
+          {
+            "datasource": {
+              "type": "prometheus",
+              "uid": "devgwrftbmx34e"
+            },
+            "editorMode": "code",
+            "exemplar": false,
+            "expr": "label_replace(label_replace(kube_node_labels, \"availability_zone\", \"$1\", \"label_failure_domain_beta_kubernetes_io_zone\", \"(.+)\"), \"instance_type\", \"$1\", \"label_beta_kubernetes_io_instance_type\", \"(.+)\") * on(availability_zone, instance_type) group_left aws_pricing_ec2{instance_lifecycle=\"ondemand\"} ",
+            "format": "table",
+            "hide": false,
+            "instant": true,
+            "interval": "",
+            "legendFormat": "",
+            "range": false,
+            "refId": "ondemand"
+          },
+          {
+            "datasource": {
+              "type": "prometheus",
+              "uid": "devgwrftbmx34e"
+            },
+            "editorMode": "code",
+            "exemplar": false,
+            "expr": "label_replace((karpenter_nodes_total_pod_requests{resource_type=\"cpu\", capacity_type=~\".*\", provisioner=~\".*\", node_name=~\".*\", provisioner!=\"\"} / karpenter_nodes_allocatable{resource_type=\"cpu\", provisioner!=\"\", capacity_type=~\".*\", node_name=~\".*\"}), \"node\", \"$1\", \"node_name\", \"(.*)\")",
+            "format": "table",
+            "hide": false,
+            "instant": true,
+            "interval": "",
+            "legendFormat": "",
+            "range": false,
+            "refId": "karpenter_cpu"
+          }
+        ],
+        "title": "Active Nodes",
+        "transformations": [
+          {
+            "id": "seriesToColumns",
+            "options": {
+              "byField": "node"
+            }
+          },
+          {
+            "id": "organize",
+            "options": {
+              "excludeByName": {
+                "Time 1": true,
+                "Time 2": true,
+                "Time 3": true,
+                "Time 4": true,
+                "Value #A": false,
+                "Value #ondemand": false,
+                "Value #spot": false,
+                "app_kubernetes_io_component": true,
+                "app_kubernetes_io_component 1": true,
+                "app_kubernetes_io_component 2": true,
+                "app_kubernetes_io_instance": true,
+                "app_kubernetes_io_instance 1": true,
+                "app_kubernetes_io_instance 2": true,
+                "app_kubernetes_io_managed_by": true,
+                "app_kubernetes_io_managed_by 1": true,
+                "app_kubernetes_io_managed_by 2": true,
+                "app_kubernetes_io_name": true,
+                "app_kubernetes_io_name 1": true,
+                "app_kubernetes_io_name 2": true,
+                "app_kubernetes_io_part_of": true,
+                "app_kubernetes_io_part_of 1": true,
+                "app_kubernetes_io_part_of 2": true,
+                "app_kubernetes_io_version": true,
+                "app_kubernetes_io_version 1": true,
+                "app_kubernetes_io_version 2": true,
+                "arch": true,
+                "arch 2": true,
+                "argocd_argoproj_io_instance 1": true,
+                "argocd_argoproj_io_instance 2": true,
+                "availability_zone": false,
+                "availability_zone 1": true,
+                "availability_zone 2": true,
+                "capacity_type": true,
+                "capacity_type 2": true,
+                "cluster": true,
+                "cluster 2": true,
+                "container": true,
+                "container 2": true,
+                "endpoint": true,
+                "endpoint 2": true,
+                "helm_sh_chart": true,
+                "helm_sh_chart 1": true,
+                "helm_sh_chart 2": true,
+                "instance 1": true,
+                "instance 2": true,
+                "instance 3": true,
+                "instance 4": true,
+                "instance_accelerator_count 1": true,
+                "instance_accelerator_count 2": true,
+                "instance_accelerator_manufacturer 1": true,
+                "instance_accelerator_manufacturer 2": true,
+                "instance_accelerator_memory 1": true,
+                "instance_accelerator_memory 2": true,
+                "instance_accelerator_name 1": true,
+                "instance_accelerator_name 2": true,
+                "instance_category": true,
+                "instance_category 2": true,
+                "instance_cpu": false,
+                "instance_cpu 1": false,
+                "instance_cpu 2": true,
+                "instance_encryption_in_transit_supported": true,
+                "instance_encryption_in_transit_supported 1": true,
+                "instance_encryption_in_transit_supported 2": true,
+                "instance_family": true,
+                "instance_family 1": true,
+                "instance_family 2": true,
+                "instance_generation": true,
+                "instance_generation 1": true,
+                "instance_generation 2": true,
+                "instance_gpu_count": true,
+                "instance_gpu_count 1": true,
+                "instance_gpu_count 2": true,
+                "instance_gpu_manufacturer": true,
+                "instance_gpu_manufacturer 1": true,
+                "instance_gpu_manufacturer 2": true,
+                "instance_gpu_memory": true,
+                "instance_gpu_memory 1": true,
+                "instance_gpu_memory 2": true,
+                "instance_gpu_name": true,
+                "instance_gpu_name 1": true,
+                "instance_gpu_name 2": true,
+                "instance_hypervisor": true,
+                "instance_hypervisor 1": true,
+                "instance_hypervisor 2": true,
+                "instance_local_nvme": true,
+                "instance_local_nvme 1": true,
+                "instance_local_nvme 2": true,
+                "instance_memory": false,
+                "instance_memory 1": false,
+                "instance_memory 2": true,
+                "instance_network_bandwidth": false,
+                "instance_network_bandwidth 1": false,
+                "instance_network_bandwidth 2": true,
+                "instance_pods": true,
+                "instance_pods 1": true,
+                "instance_pods 2": true,
+                "instance_size": true,
+                "instance_size 1": true,
+                "instance_size 2": true,
+                "instance_type 2": true,
+                "instance_type 3": true,
+                "instance_type 4": true,
+                "job 1": true,
+                "job 2": true,
+                "job 3": true,
+                "job 4": true,
+                "kubernetes_namespace": true,
+                "kubernetes_namespace 1": true,
+                "kubernetes_namespace 2": true,
+                "label_alpha_eksctl_io_cluster_name": true,
+                "label_alpha_eksctl_io_cluster_name 1": true,
+                "label_alpha_eksctl_io_cluster_name 2": true,
+                "label_alpha_eksctl_io_nodegroup_name": true,
+                "label_alpha_eksctl_io_nodegroup_name 1": true,
+                "label_alpha_eksctl_io_nodegroup_name 2": true,
+                "label_beta_kubernetes_io_arch": true,
+                "label_beta_kubernetes_io_arch 1": true,
+                "label_beta_kubernetes_io_arch 2": true,
+                "label_beta_kubernetes_io_instance_type": true,
+                "label_beta_kubernetes_io_instance_type 1": true,
+                "label_beta_kubernetes_io_instance_type 2": true,
+                "label_beta_kubernetes_io_os": true,
+                "label_beta_kubernetes_io_os 1": true,
+                "label_beta_kubernetes_io_os 2": true,
+                "label_eks_amazonaws_com_capacity_type": true,
+                "label_eks_amazonaws_com_capacity_type 1": true,
+                "label_eks_amazonaws_com_capacity_type 2": true,
+                "label_eks_amazonaws_com_nodegroup": true,
+                "label_eks_amazonaws_com_nodegroup 1": true,
+                "label_eks_amazonaws_com_nodegroup 2": true,
+                "label_eks_amazonaws_com_nodegroup_image": true,
+                "label_eks_amazonaws_com_nodegroup_image 1": true,
+                "label_eks_amazonaws_com_nodegroup_image 2": true,
+                "label_eks_amazonaws_com_source_launch_template_id": true,
+                "label_eks_amazonaws_com_source_launch_template_id 1": true,
+                "label_eks_amazonaws_com_source_launch_template_id 2": true,
+                "label_eks_amazonaws_com_source_launch_template_version": true,
+                "label_eks_amazonaws_com_source_launch_template_version 1": true,
+                "label_eks_amazonaws_com_source_launch_template_version 2": true,
+                "label_failure_domain_beta_kubernetes_io_region": true,
+                "label_failure_domain_beta_kubernetes_io_region 1": true,
+                "label_failure_domain_beta_kubernetes_io_region 2": true,
+                "label_failure_domain_beta_kubernetes_io_zone": true,
+                "label_failure_domain_beta_kubernetes_io_zone 1": true,
+                "label_failure_domain_beta_kubernetes_io_zone 2": true,
+                "label_k8s_io_cloud_provider_aws": true,
+                "label_k8s_io_cloud_provider_aws 1": true,
+                "label_k8s_io_cloud_provider_aws 2": true,
+                "label_karpenter_k8s_aws_instance_ami_id": true,
+                "label_karpenter_k8s_aws_instance_ami_id 1": true,
+                "label_karpenter_k8s_aws_instance_ami_id 2": true,
+                "label_karpenter_k8s_aws_instance_category": true,
+                "label_karpenter_k8s_aws_instance_category 1": true,
+                "label_karpenter_k8s_aws_instance_category 2": true,
+                "label_karpenter_k8s_aws_instance_cpu": true,
+                "label_karpenter_k8s_aws_instance_cpu 1": true,
+                "label_karpenter_k8s_aws_instance_cpu 2": true,
+                "label_karpenter_k8s_aws_instance_encryption_in_transit_supported": true,
+                "label_karpenter_k8s_aws_instance_encryption_in_transit_supported 1": true,
+                "label_karpenter_k8s_aws_instance_encryption_in_transit_supported 2": true,
+                "label_karpenter_k8s_aws_instance_family": true,
+                "label_karpenter_k8s_aws_instance_family 1": true,
+                "label_karpenter_k8s_aws_instance_family 2": true,
+                "label_karpenter_k8s_aws_instance_generation": true,
+                "label_karpenter_k8s_aws_instance_generation 1": true,
+                "label_karpenter_k8s_aws_instance_generation 2": true,
+                "label_karpenter_k8s_aws_instance_hypervisor": true,
+                "label_karpenter_k8s_aws_instance_hypervisor 1": true,
+                "label_karpenter_k8s_aws_instance_hypervisor 2": true,
+                "label_karpenter_k8s_aws_instance_local_nvme": true,
+                "label_karpenter_k8s_aws_instance_local_nvme 1": true,
+                "label_karpenter_k8s_aws_instance_local_nvme 2": true,
+                "label_karpenter_k8s_aws_instance_memory": true,
+                "label_karpenter_k8s_aws_instance_memory 1": true,
+                "label_karpenter_k8s_aws_instance_memory 2": true,
+                "label_karpenter_k8s_aws_instance_network_bandwidth": true,
+                "label_karpenter_k8s_aws_instance_network_bandwidth 1": true,
+                "label_karpenter_k8s_aws_instance_network_bandwidth 2": true,
+                "label_karpenter_k8s_aws_instance_pods": true,
+                "label_karpenter_k8s_aws_instance_pods 1": true,
+                "label_karpenter_k8s_aws_instance_pods 2": true,
+                "label_karpenter_k8s_aws_instance_size": true,
+                "label_karpenter_k8s_aws_instance_size 1": true,
+                "label_karpenter_k8s_aws_instance_size 2": true,
+                "label_karpenter_sh_capacity_type": true,
+                "label_karpenter_sh_capacity_type 1": true,
+                "label_karpenter_sh_capacity_type 2": true,
+                "label_karpenter_sh_initialized": true,
+                "label_karpenter_sh_initialized 1": true,
+                "label_karpenter_sh_initialized 2": true,
+                "label_karpenter_sh_provisioner_name": true,
+                "label_karpenter_sh_provisioner_name 1": true,
+                "label_karpenter_sh_provisioner_name 2": true,
+                "label_kubernetes_io_arch": true,
+                "label_kubernetes_io_arch 1": true,
+                "label_kubernetes_io_arch 2": true,
+                "label_kubernetes_io_hostname": true,
+                "label_kubernetes_io_hostname 1": true,
+                "label_kubernetes_io_hostname 2": true,
+                "label_kubernetes_io_os": true,
+                "label_kubernetes_io_os 1": true,
+                "label_kubernetes_io_os 2": true,
+                "label_node_kubernetes_io_exclude_from_external_load_balancers 1": true,
+                "label_node_kubernetes_io_exclude_from_external_load_balancers 2": true,
+                "label_node_kubernetes_io_instance_type": true,
+                "label_node_kubernetes_io_instance_type 1": true,
+                "label_node_kubernetes_io_instance_type 2": true,
+                "label_node_toss_im_purpose": true,
+                "label_node_toss_im_purpose 1": true,
+                "label_node_toss_im_purpose 2": true,
+                "label_topology_kubernetes_io_region": true,
+                "label_topology_kubernetes_io_region 1": true,
+                "label_topology_kubernetes_io_region 2": true,
+                "label_topology_kubernetes_io_zone": true,
+                "label_topology_kubernetes_io_zone 1": true,
+                "label_topology_kubernetes_io_zone 2": true,
+                "location 1": true,
+                "location 2": true,
+                "location 3": true,
+                "location 4": true,
+                "namespace": true,
+                "namespace 1": true,
+                "namespace 2": true,
+                "namespace 3": true,
+                "namespace 4": true,
+                "node": false,
+                "node_name": true,
+                "node_name 1": true,
+                "node_name 2": true,
+                "os": true,
+                "os 1": true,
+                "os 2": true,
+                "pod": true,
+                "pod 2": true,
+                "prometheus": true,
+                "prometheus 2": true,
+                "provisioner": false,
+                "provisioner 1": true,
+                "provisioner 2": false,
+                "provisioner_name": true,
+                "provisioner_name 1": true,
+                "provisioner_name 2": true,
+                "region": true,
+                "region 1": true,
+                "region 2": true,
+                "resource_type": true,
+                "resource_type 1": true,
+                "resource_type 2": true,
+                "service": true,
+                "service 2": true,
+                "zone": true,
+                "zone 1": true,
+                "zone 2": true
+              },
+              "indexByName": {
+                "Time 1": 1,
+                "Time 2": 5,
+                "Time 3": 15,
+                "Value #karpenter": 14,
+                "Value #karpenter_cpu": 63,
+                "Value #spot": 64,
+                "app_kubernetes_io_component": 70,
+                "app_kubernetes_io_instance": 71,
+                "app_kubernetes_io_managed_by": 72,
+                "app_kubernetes_io_name": 73,
+                "app_kubernetes_io_part_of": 74,
+                "app_kubernetes_io_version": 75,
+                "arch 1": 19,
+                "arch 2": 40,
+                "argocd_argoproj_io_instance": 76,
+                "availability_zone": 6,
+                "capacity_type 1": 20,
+                "capacity_type 2": 41,
+                "helm_sh_chart": 77,
+                "instance 1": 2,
+                "instance 2": 10,
+                "instance 3": 16,
+                "instance_accelerator_count 1": 65,
+                "instance_accelerator_count 2": 115,
+                "instance_accelerator_manufacturer 1": 66,
+                "instance_accelerator_manufacturer 2": 116,
+                "instance_accelerator_memory 1": 67,
+                "instance_accelerator_memory 2": 117,
+                "instance_accelerator_name 1": 68,
+                "instance_accelerator_name 2": 118,
+                "instance_category 1": 21,
+                "instance_category 2": 42,
+                "instance_cpu 1": 7,
+                "instance_cpu 2": 43,
+                "instance_encryption_in_transit_supported 1": 22,
+                "instance_encryption_in_transit_supported 2": 44,
+                "instance_family 1": 23,
+                "instance_family 2": 45,
+                "instance_generation 1": 24,
+                "instance_generation 2": 46,
+                "instance_gpu_count 1": 25,
+                "instance_gpu_count 2": 47,
+                "instance_gpu_manufacturer 1": 26,
+                "instance_gpu_manufacturer 2": 48,
+                "instance_gpu_memory 1": 27,
+                "instance_gpu_memory 2": 49,
+                "instance_gpu_name 1": 28,
+                "instance_gpu_name 2": 50,
+                "instance_hypervisor 1": 29,
+                "instance_hypervisor 2": 51,
+                "instance_local_nvme 1": 30,
+                "instance_local_nvme 2": 52,
+                "instance_memory 1": 8,
+                "instance_memory 2": 53,
+                "instance_network_bandwidth 1": 9,
+                "instance_network_bandwidth 2": 54,
+                "instance_pods 1": 31,
+                "instance_pods 2": 55,
+                "instance_size 1": 32,
+                "instance_size 2": 56,
+                "instance_type 1": 3,
+                "instance_type 2": 11,
+                "instance_type 3": 17,
+                "job 1": 4,
+                "job 2": 12,
+                "job 3": 18,
+                "kubernetes_namespace": 78,
+                "label_alpha_eksctl_io_cluster_name": 79,
+                "label_alpha_eksctl_io_nodegroup_name": 80,
+                "label_beta_kubernetes_io_arch": 81,
+                "label_beta_kubernetes_io_instance_type": 82,
+                "label_beta_kubernetes_io_os": 83,
+                "label_eks_amazonaws_com_capacity_type": 84,
+                "label_eks_amazonaws_com_nodegroup": 85,
+                "label_eks_amazonaws_com_nodegroup_image": 86,
+                "label_eks_amazonaws_com_source_launch_template_id": 87,
+                "label_eks_amazonaws_com_source_launch_template_version": 88,
+                "label_failure_domain_beta_kubernetes_io_region": 89,
+                "label_failure_domain_beta_kubernetes_io_zone": 90,
+                "label_k8s_io_cloud_provider_aws": 91,
+                "label_karpenter_k8s_aws_instance_ami_id": 99,
+                "label_karpenter_k8s_aws_instance_category": 100,
+                "label_karpenter_k8s_aws_instance_cpu": 101,
+                "label_karpenter_k8s_aws_instance_encryption_in_transit_supported": 102,
+                "label_karpenter_k8s_aws_instance_family": 103,
+                "label_karpenter_k8s_aws_instance_generation": 104,
+                "label_karpenter_k8s_aws_instance_hypervisor": 105,
+                "label_karpenter_k8s_aws_instance_local_nvme": 114,
+                "label_karpenter_k8s_aws_instance_memory": 106,
+                "label_karpenter_k8s_aws_instance_network_bandwidth": 107,
+                "label_karpenter_k8s_aws_instance_pods": 108,
+                "label_karpenter_k8s_aws_instance_size": 109,
+                "label_karpenter_sh_capacity_type": 110,
+                "label_karpenter_sh_initialized": 111,
+                "label_karpenter_sh_provisioner_name": 112,
+                "label_kubernetes_io_arch": 92,
+                "label_kubernetes_io_hostname": 93,
+                "label_kubernetes_io_os": 94,
+                "label_node_kubernetes_io_instance_type": 95,
+                "label_node_toss_im_purpose": 113,
+                "label_topology_kubernetes_io_region": 96,
+                "label_topology_kubernetes_io_zone": 97,
+                "location 1": 69,
+                "location 2": 98,
+                "location 3": 119,
+                "node": 0,
+                "node_name 1": 33,
+                "node_name 2": 57,
+                "os 1": 34,
+                "os 2": 58,
+                "provisioner 1": 39,
+                "provisioner 2": 13,
+                "provisioner_name 1": 35,
+                "provisioner_name 2": 59,
+                "region 1": 36,
+                "region 2": 60,
+                "resource_type 1": 37,
+                "resource_type 2": 61,
+                "zone 1": 38,
+                "zone 2": 62
+              },
+              "renameByName": {
+                "Value #A": "",
+                "Value #B": "hourly cost",
+                "Value #karpenter": "Memory Utilization Rate",
+                "Value #karpenter_cpu": "CPU Utilization Rate",
+                "Value #karpenter_nodes_utilization_rate": "",
+                "Value #ondemand": "ondemand price",
+                "Value #spot": "spot price",
+                "availability_zone": "az",
+                "availability_zone 1": "az",
+                "instance_cpu": "vcpu",
+                "instance_cpu 1": "vcpu",
+                "instance_local_nvme": "",
+                "instance_memory": "memory",
+                "instance_memory 1": "memory",
+                "instance_network_bandwidth": "bandwidth",
+                "instance_network_bandwidth 1": "bandwidth",
+                "provisioner 2": "provisioner",
+                "zone": ""
+              }
+            }
+          },
+          {
+            "id": "calculateField",
+            "options": {
+              "alias": "saving",
+              "binary": {
+                "left": "spot price",
+                "operator": "/",
+                "reducer": "sum",
+                "right": "ondemand price"
+              },
+              "mode": "binary",
+              "reduce": {
+                "reducer": "sum"
+              },
+              "replaceFields": false
+            }
+          },
+          {
+            "id": "calculateField",
+            "options": {
+              "alias": "saving rate",
+              "binary": {
+                "left": "1",
+                "operator": "-",
+                "reducer": "sum",
+                "right": "saving"
+              },
+              "mode": "binary",
+              "reduce": {
+                "reducer": "sum"
+              }
+            }
+          },
+          {
+            "id": "sortBy",
+            "options": {
+              "fields": {},
+              "sort": [
+                {
+                  "field": "provisioner"
+                }
+              ]
+            }
+          },
+          {
+            "id": "filterByValue",
+            "options": {
+              "filters": [
+                {
+                  "config": {
+                    "id": "isNotNull",
+                    "options": {}
+                  },
+                  "fieldName": "Memory Utilization Rate"
+                }
+              ],
+              "match": "all",
+              "type": "include"
+            }
+          }
+        ],
+        "type": "table"
+      },
+      {
+        "collapsed": false,
+        "datasource": {
+          "type": "prometheus",
+          "uid": "devgwrftbmx34e"
+        },
+        "gridPos": {
+          "h": 1,
+          "w": 24,
+          "x": 0,
+          "y": 31
+        },
+        "id": 24,
+        "panels": [],
+        "title": "R Type Spot Price",
+        "type": "row"
+      },
+      {
+        "datasource": {
+          "type": "prometheus",
+          "uid": "devgwrftbmx34e"
+        },
+        "fieldConfig": {
+          "defaults": {
+            "color": {
+              "mode": "palette-classic"
+            },
+            "custom": {
+              "axisLabel": "",
+              "axisPlacement": "auto",
+              "axisSoftMin": 0,
+              "fillOpacity": 80,
+              "gradientMode": "none",
+              "hideFrom": {
+                "legend": false,
+                "tooltip": false,
+                "viz": false
+              },
+              "lineWidth": 3,
+              "scaleDistribution": {
+                "type": "linear"
+              }
+            },
+            "mappings": [],
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "green",
+                  "value": null
+                },
+                {
+                  "color": "red",
+                  "value": 80
+                }
+              ]
+            },
+            "unit": "currencyUSD"
+          },
+          "overrides": []
+        },
+        "gridPos": {
+          "h": 9,
+          "w": 8,
+          "x": 0,
+          "y": 32
+        },
+        "id": 12,
+        "options": {
+          "barRadius": 0,
+          "barWidth": 0.6,
+          "groupWidth": 1,
+          "legend": {
+            "calcs": [
+              "lastNotNull"
+            ],
+            "displayMode": "table",
+            "placement": "right",
+            "showLegend": true,
+            "sortBy": "Last *",
+            "sortDesc": false
+          },
+          "orientation": "auto",
+          "showValue": "auto",
+          "stacking": "none",
+          "text": {
+            "valueSize": 1
+          },
+          "tooltip": {
+            "mode": "single",
+            "sort": "none"
+          },
+          "xTickLabelMaxLength": 50,
+          "xTickLabelRotation": 0,
+          "xTickLabelSpacing": 0
+        },
+        "pluginVersion": "9.2.1",
+        "targets": [
+          {
+            "datasource": {
+              "type": "prometheus",
+              "uid": "devgwrftbmx34e"
+            },
+            "editorMode": "code",
+            "exemplar": false,
+            "expr": "label_replace(label_replace(aws_pricing_ec2{instance_type=~\"r[5|6](\\\\w+)?.xlarge\", instance_lifecycle=\"spot\", availability_zone=~\"$availability_zone\"}, \"short_type\", \"$1\", \"instance_type\", \"(r[5|6](\\\\w+)?).+\"), \"short_az\", \"az-$1\", \"availability_zone\", \"ap-northeast-2(\\\\w)\")",
+            "hide": false,
+            "instant": true,
+            "interval": "1h",
+            "legendFormat": "{{ short_type }} {{ short_az }}",
+            "range": true,
+            "refId": "A"
+          }
+        ],
+        "title": "xlarge",
+        "transformations": [
+          {
+            "id": "groupBy",
+            "options": {}
+          }
+        ],
+        "type": "barchart"
+      },
+      {
+        "datasource": {
+          "type": "prometheus",
+          "uid": "devgwrftbmx34e"
+        },
+        "fieldConfig": {
+          "defaults": {
+            "color": {
+              "mode": "palette-classic"
+            },
+            "custom": {
+              "axisLabel": "",
+              "axisPlacement": "auto",
+              "axisSoftMin": 0,
+              "fillOpacity": 80,
+              "gradientMode": "none",
+              "hideFrom": {
+                "legend": false,
+                "tooltip": false,
+                "viz": false
+              },
+              "lineWidth": 3,
+              "scaleDistribution": {
+                "type": "linear"
+              }
+            },
+            "mappings": [],
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "green",
+                  "value": null
+                },
+                {
+                  "color": "red",
+                  "value": 80
+                }
+              ]
+            },
+            "unit": "currencyUSD"
+          },
+          "overrides": []
+        },
+        "gridPos": {
+          "h": 9,
+          "w": 8,
+          "x": 8,
+          "y": 32
+        },
+        "id": 15,
+        "options": {
+          "barRadius": 0,
+          "barWidth": 0.6,
+          "groupWidth": 1,
+          "legend": {
+            "calcs": [
+              "lastNotNull"
+            ],
+            "displayMode": "table",
+            "placement": "right",
+            "showLegend": true,
+            "sortBy": "Last *",
+            "sortDesc": false
+          },
+          "orientation": "auto",
+          "showValue": "auto",
+          "stacking": "none",
+          "text": {
+            "valueSize": 1
+          },
+          "tooltip": {
+            "mode": "single",
+            "sort": "none"
+          },
+          "xTickLabelMaxLength": 50,
+          "xTickLabelRotation": 0,
+          "xTickLabelSpacing": 0
+        },
+        "pluginVersion": "9.2.1",
+        "targets": [
+          {
+            "datasource": {
+              "type": "prometheus",
+              "uid": "devgwrftbmx34e"
+            },
+            "editorMode": "code",
+            "exemplar": false,
+            "expr": "label_replace(label_replace(aws_pricing_ec2{instance_type=~\"r[5|6](\\\\w+)?.(2)xlarge\", instance_lifecycle=\"spot\", availability_zone=~\"$availability_zone\"}, \"short_type\", \"$1\", \"instance_type\", \"(r[5|6](\\\\w+)?).+\"), \"short_az\", \"az-$1\", \"availability_zone\", \"ap-northeast-2(\\\\w)\")",
+            "hide": false,
+            "instant": true,
+            "interval": "1h",
+            "legendFormat": "{{ short_type }} {{ short_az }}",
+            "range": true,
+            "refId": "A"
+          }
+        ],
+        "title": "2xlarge",
+        "transformations": [
+          {
+            "id": "groupBy",
+            "options": {}
+          }
+        ],
+        "type": "barchart"
+      },
+      {
+        "datasource": {
+          "type": "prometheus",
+          "uid": "devgwrftbmx34e"
+        },
+        "fieldConfig": {
+          "defaults": {
+            "color": {
+              "mode": "palette-classic"
+            },
+            "custom": {
+              "axisLabel": "",
+              "axisPlacement": "auto",
+              "axisSoftMin": 0,
+              "fillOpacity": 80,
+              "gradientMode": "none",
+              "hideFrom": {
+                "legend": false,
+                "tooltip": false,
+                "viz": false
+              },
+              "lineWidth": 3,
+              "scaleDistribution": {
+                "type": "linear"
+              }
+            },
+            "mappings": [],
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "green",
+                  "value": null
+                },
+                {
+                  "color": "red",
+                  "value": 80
+                }
+              ]
+            },
+            "unit": "currencyUSD"
+          },
+          "overrides": []
+        },
+        "gridPos": {
+          "h": 9,
+          "w": 8,
+          "x": 16,
+          "y": 32
+        },
+        "id": 6,
+        "options": {
+          "barRadius": 0,
+          "barWidth": 0.6,
+          "groupWidth": 1,
+          "legend": {
+            "calcs": [
+              "lastNotNull"
+            ],
+            "displayMode": "table",
+            "placement": "right",
+            "showLegend": true,
+            "sortBy": "Last *",
+            "sortDesc": false
+          },
+          "orientation": "auto",
+          "showValue": "auto",
+          "stacking": "none",
+          "text": {
+            "valueSize": 1
+          },
+          "tooltip": {
+            "mode": "single",
+            "sort": "none"
+          },
+          "xTickLabelMaxLength": 50,
+          "xTickLabelRotation": 0,
+          "xTickLabelSpacing": 0
+        },
+        "pluginVersion": "9.2.1",
+        "targets": [
+          {
+            "datasource": {
+              "type": "prometheus",
+              "uid": "devgwrftbmx34e"
+            },
+            "editorMode": "code",
+            "exemplar": false,
+            "expr": "label_replace(label_replace(aws_pricing_ec2{instance_type=~\"r[5|6](\\\\w+)?.(4)xlarge\", instance_lifecycle=\"spot\", availability_zone=~\"$availability_zone\"}, \"short_type\", \"$1\", \"instance_type\", \"(r[5|6](\\\\w+)?).+\"), \"short_az\", \"az-$1\", \"availability_zone\", \"ap-northeast-2(\\\\w)\")",
+            "hide": false,
+            "instant": true,
+            "interval": "1h",
+            "legendFormat": "{{ short_type }} {{ short_az }}",
+            "range": true,
+            "refId": "A"
+          }
+        ],
+        "title": "4xlarge",
+        "transformations": [
+          {
+            "id": "groupBy",
+            "options": {}
+          }
+        ],
+        "type": "barchart"
+      },
+      {
+        "datasource": {
+          "type": "prometheus",
+          "uid": "devgwrftbmx34e"
+        },
+        "fieldConfig": {
+          "defaults": {
+            "color": {
+              "mode": "palette-classic"
+            },
+            "custom": {
+              "axisLabel": "",
+              "axisPlacement": "auto",
+              "axisSoftMin": 0,
+              "fillOpacity": 80,
+              "gradientMode": "none",
+              "hideFrom": {
+                "legend": false,
+                "tooltip": false,
+                "viz": false
+              },
+              "lineWidth": 3,
+              "scaleDistribution": {
+                "type": "linear"
+              }
+            },
+            "mappings": [],
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "green"
+                },
+                {
+                  "color": "red",
+                  "value": 80
+                }
+              ]
+            },
+            "unit": "currencyUSD"
+          },
+          "overrides": []
+        },
+        "gridPos": {
+          "h": 9,
+          "w": 8,
+          "x": 0,
+          "y": 41
+        },
+        "id": 5,
+        "options": {
+          "barRadius": 0,
+          "barWidth": 0.6,
+          "groupWidth": 1,
+          "legend": {
+            "calcs": [
+              "lastNotNull"
+            ],
+            "displayMode": "table",
+            "placement": "right",
+            "showLegend": true,
+            "sortBy": "Last *",
+            "sortDesc": false
+          },
+          "orientation": "auto",
+          "showValue": "auto",
+          "stacking": "none",
+          "text": {
+            "valueSize": 1
+          },
+          "tooltip": {
+            "mode": "single",
+            "sort": "none"
+          },
+          "xTickLabelRotation": 0,
+          "xTickLabelSpacing": 0
+        },
+        "targets": [
+          {
+            "datasource": {
+              "type": "prometheus",
+              "uid": "devgwrftbmx34e"
+            },
+            "editorMode": "code",
+            "exemplar": true,
+            "expr": "label_replace(label_replace(avg(aws_pricing_ec2{instance_type=~\"r[5|6](\\\\w+)?.(8)xlarge\", instance_lifecycle=\"spot\", availability_zone=~\"$availability_zone\"}) by (instance_type, availability_zone), \"short_type\", \"$1\", \"instance_type\", \"(r[5|6](\\\\w+)?).+\"), \"short_az\", \"az-$1\", \"availability_zone\", \"ap-northeast-2(\\\\w)\")",
+            "instant": true,
+            "interval": "1h",
+            "legendFormat": "{{ short_type }} {{ short_az }}",
+            "range": true,
+            "refId": "A"
+          }
+        ],
+        "title": "8xlarge",
+        "type": "barchart"
+      },
+      {
+        "collapsed": false,
+        "datasource": {
+          "type": "prometheus",
+          "uid": "devgwrftbmx34e"
+        },
+        "gridPos": {
+          "h": 1,
+          "w": 24,
+          "x": 0,
+          "y": 50
+        },
+        "id": 28,
+        "panels": [],
+        "title": "C Type Spot Price",
+        "type": "row"
+      },
+      {
+        "datasource": {
+          "type": "prometheus",
+          "uid": "devgwrftbmx34e"
+        },
+        "fieldConfig": {
+          "defaults": {
+            "color": {
+              "mode": "palette-classic"
+            },
+            "custom": {
+              "axisLabel": "",
+              "axisPlacement": "auto",
+              "axisSoftMin": 0,
+              "fillOpacity": 80,
+              "gradientMode": "none",
+              "hideFrom": {
+                "legend": false,
+                "tooltip": false,
+                "viz": false
+              },
+              "lineWidth": 3,
+              "scaleDistribution": {
+                "type": "linear"
+              }
+            },
+            "mappings": [],
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "green"
+                },
+                {
+                  "color": "red",
+                  "value": 80
+                }
+              ]
+            },
+            "unit": "currencyUSD"
+          },
+          "overrides": []
+        },
+        "gridPos": {
+          "h": 9,
+          "w": 8,
+          "x": 0,
+          "y": 51
+        },
+        "id": 29,
+        "options": {
+          "barRadius": 0,
+          "barWidth": 0.6,
+          "groupWidth": 1,
+          "legend": {
+            "calcs": [
+              "lastNotNull"
+            ],
+            "displayMode": "table",
+            "placement": "right",
+            "showLegend": true,
+            "sortBy": "Last *",
+            "sortDesc": false
+          },
+          "orientation": "auto",
+          "showValue": "auto",
+          "stacking": "none",
+          "text": {
+            "valueSize": 1
+          },
+          "tooltip": {
+            "mode": "single",
+            "sort": "none"
+          },
+          "xTickLabelRotation": 0,
+          "xTickLabelSpacing": 0
+        },
+        "targets": [
+          {
+            "datasource": {
+              "type": "prometheus",
+              "uid": "devgwrftbmx34e"
+            },
+            "editorMode": "code",
+            "exemplar": true,
+            "expr": "label_replace(label_replace(avg(aws_pricing_ec2{instance_type=~\"c[5|6](\\\\w+)?.xlarge\", instance_lifecycle=\"spot\", availability_zone=~\"$availability_zone\"}) by (instance_type, availability_zone), \"short_type\", \"$1\", \"instance_type\", \"(c[5|6](\\\\w+)?).+\"), \"short_az\", \"az-$1\", \"availability_zone\", \"ap-northeast-2(\\\\w)\")",
+            "instant": true,
+            "interval": "1h",
+            "legendFormat": "{{ short_type }} {{ short_az }}",
+            "range": true,
+            "refId": "A"
+          }
+        ],
+        "title": "xlarge",
+        "type": "barchart"
+      },
+      {
+        "datasource": {
+          "type": "prometheus",
+          "uid": "devgwrftbmx34e"
+        },
+        "fieldConfig": {
+          "defaults": {
+            "color": {
+              "mode": "palette-classic"
+            },
+            "custom": {
+              "axisLabel": "",
+              "axisPlacement": "auto",
+              "axisSoftMin": 0,
+              "fillOpacity": 80,
+              "gradientMode": "none",
+              "hideFrom": {
+                "legend": false,
+                "tooltip": false,
+                "viz": false
+              },
+              "lineWidth": 3,
+              "scaleDistribution": {
+                "type": "linear"
+              }
+            },
+            "mappings": [],
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "green"
+                },
+                {
+                  "color": "red",
+                  "value": 80
+                }
+              ]
+            },
+            "unit": "currencyUSD"
+          },
+          "overrides": []
+        },
+        "gridPos": {
+          "h": 9,
+          "w": 8,
+          "x": 8,
+          "y": 51
+        },
+        "id": 32,
+        "options": {
+          "barRadius": 0,
+          "barWidth": 0.6,
+          "groupWidth": 1,
+          "legend": {
+            "calcs": [
+              "lastNotNull"
+            ],
+            "displayMode": "table",
+            "placement": "right",
+            "showLegend": true,
+            "sortBy": "Last *",
+            "sortDesc": false
+          },
+          "orientation": "auto",
+          "showValue": "auto",
+          "stacking": "none",
+          "text": {
+            "valueSize": 1
+          },
+          "tooltip": {
+            "mode": "single",
+            "sort": "none"
+          },
+          "xTickLabelRotation": 0,
+          "xTickLabelSpacing": 0
+        },
+        "targets": [
+          {
+            "datasource": {
+              "type": "prometheus",
+              "uid": "devgwrftbmx34e"
+            },
+            "editorMode": "code",
+            "exemplar": true,
+            "expr": "label_replace(label_replace(avg(aws_pricing_ec2{instance_type=~\"c[5|6](\\\\w+)?.(2)xlarge\", instance_lifecycle=\"spot\", availability_zone=~\"$availability_zone\"}) by (instance_type, availability_zone), \"short_type\", \"$1\", \"instance_type\", \"(c[5|6](\\\\w+)?).+\"), \"short_az\", \"az-$1\", \"availability_zone\", \"ap-northeast-2(\\\\w)\")",
+            "instant": true,
+            "interval": "1h",
+            "legendFormat": "{{ short_type }} {{ short_az }}",
+            "range": true,
+            "refId": "A"
+          }
+        ],
+        "title": "2xlarge",
+        "type": "barchart"
+      },
+      {
+        "datasource": {
+          "type": "prometheus",
+          "uid": "devgwrftbmx34e"
+        },
+        "fieldConfig": {
+          "defaults": {
+            "color": {
+              "mode": "palette-classic"
+            },
+            "custom": {
+              "axisLabel": "",
+              "axisPlacement": "auto",
+              "axisSoftMin": 0,
+              "fillOpacity": 80,
+              "gradientMode": "none",
+              "hideFrom": {
+                "legend": false,
+                "tooltip": false,
+                "viz": false
+              },
+              "lineWidth": 3,
+              "scaleDistribution": {
+                "type": "linear"
+              }
+            },
+            "mappings": [],
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "green"
+                },
+                {
+                  "color": "red",
+                  "value": 80
+                }
+              ]
+            },
+            "unit": "currencyUSD"
+          },
+          "overrides": []
+        },
+        "gridPos": {
+          "h": 9,
+          "w": 8,
+          "x": 16,
+          "y": 51
+        },
+        "id": 30,
+        "options": {
+          "barRadius": 0,
+          "barWidth": 0.6,
+          "groupWidth": 1,
+          "legend": {
+            "calcs": [
+              "lastNotNull"
+            ],
+            "displayMode": "table",
+            "placement": "right",
+            "showLegend": true,
+            "sortBy": "Last *",
+            "sortDesc": false
+          },
+          "orientation": "auto",
+          "showValue": "auto",
+          "stacking": "none",
+          "text": {
+            "valueSize": 1
+          },
+          "tooltip": {
+            "mode": "single",
+            "sort": "none"
+          },
+          "xTickLabelRotation": 0,
+          "xTickLabelSpacing": 0
+        },
+        "targets": [
+          {
+            "datasource": {
+              "type": "prometheus",
+              "uid": "devgwrftbmx34e"
+            },
+            "editorMode": "code",
+            "exemplar": true,
+            "expr": "label_replace(label_replace(avg(aws_pricing_ec2{instance_type=~\"c[5|6](\\\\w+)?.(4)xlarge\", instance_lifecycle=\"spot\", availability_zone=~\"$availability_zone\"}) by (instance_type, availability_zone), \"short_type\", \"$1\", \"instance_type\", \"(c[5|6](\\\\w+)?).+\"), \"short_az\", \"az-$1\", \"availability_zone\", \"ap-northeast-2(\\\\w)\")",
+            "instant": true,
+            "interval": "1h",
+            "legendFormat": "{{ short_type }} {{ short_az }}",
+            "range": true,
+            "refId": "A"
+          }
+        ],
+        "title": "4xlarge",
+        "type": "barchart"
+      },
+      {
+        "datasource": {
+          "type": "prometheus",
+          "uid": "devgwrftbmx34e"
+        },
+        "fieldConfig": {
+          "defaults": {
+            "color": {
+              "mode": "palette-classic"
+            },
+            "custom": {
+              "axisLabel": "",
+              "axisPlacement": "auto",
+              "axisSoftMin": 0,
+              "fillOpacity": 80,
+              "gradientMode": "none",
+              "hideFrom": {
+                "legend": false,
+                "tooltip": false,
+                "viz": false
+              },
+              "lineWidth": 3,
+              "scaleDistribution": {
+                "type": "linear"
+              }
+            },
+            "mappings": [],
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "green"
+                },
+                {
+                  "color": "red",
+                  "value": 80
+                }
+              ]
+            },
+            "unit": "currencyUSD"
+          },
+          "overrides": []
+        },
+        "gridPos": {
+          "h": 9,
+          "w": 8,
+          "x": 0,
+          "y": 60
+        },
+        "id": 31,
+        "options": {
+          "barRadius": 0,
+          "barWidth": 0.6,
+          "groupWidth": 1,
+          "legend": {
+            "calcs": [
+              "lastNotNull"
+            ],
+            "displayMode": "table",
+            "placement": "right",
+            "showLegend": true,
+            "sortBy": "Last *",
+            "sortDesc": false
+          },
+          "orientation": "auto",
+          "showValue": "auto",
+          "stacking": "none",
+          "text": {
+            "valueSize": 1
+          },
+          "tooltip": {
+            "mode": "single",
+            "sort": "none"
+          },
+          "xTickLabelRotation": 0,
+          "xTickLabelSpacing": 0
+        },
+        "targets": [
+          {
+            "datasource": {
+              "type": "prometheus",
+              "uid": "devgwrftbmx34e"
+            },
+            "editorMode": "code",
+            "exemplar": true,
+            "expr": "label_replace(label_replace(avg(aws_pricing_ec2{instance_type=~\"c[5|6](\\\\w+)?.(9)xlarge\", instance_lifecycle=\"spot\", availability_zone=~\"$availability_zone\"}) by (instance_type, availability_zone), \"short_type\", \"$1\", \"instance_type\", \"(c[5|6](\\\\w+)?).+\"), \"short_az\", \"az-$1\", \"availability_zone\", \"ap-northeast-2(\\\\w)\")",
+            "instant": true,
+            "interval": "1h",
+            "legendFormat": "{{ short_type }} {{ short_az }}",
+            "range": true,
+            "refId": "A"
+          }
+        ],
+        "title": "9xlarge",
+        "type": "barchart"
+      }
+    ],
+    "refresh": "30s",
+    "schemaVersion": 41,
+    "style": "dark",
+    "tags": [],
+    "templating": {
+      "list": [
+        {
+          "allValue": ".*",
+          "current": {
+            "selected": true,
+            "text": [
+              "All"
+            ],
+            "value": [
+              "$__all"
+            ]
+          },
+          "datasource": {
+            "type": "prometheus",
+            "uid": "devgwrftbmx34e"
+          },
+          "definition": "label_values(aws_pricing_ec2{}, availability_zone)",
+          "hide": 0,
+          "includeAll": true,
+          "multi": true,
+          "name": "availability_zone",
+          "options": [],
+          "query": {
+            "query": "label_values(aws_pricing_ec2{}, availability_zone)",
+            "refId": "StandardVariableQuery"
+          },
+          "refresh": 1,
+          "regex": "ap-northeast-2.+|us-east-1.+",
+          "skipUrlSync": false,
+          "sort": 0,
+          "type": "query"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "devgwrftbmx34e"
+          },
+          "filters": [],
+          "hide": 0,
+          "name": "Filters",
+          "skipUrlSync": false,
+          "type": "adhoc"
+        }
+      ]
+    },
+    "time": {
+      "from": "now-1h",
+      "to": "now"
+    },
+    "timepicker": {},
+    "timezone": "",
+    "title": "AWS Spot Price",
+    "weekStart": ""
+  }
+}
